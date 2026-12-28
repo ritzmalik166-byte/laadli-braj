@@ -31,6 +31,9 @@ export const LAST = { desktop: 3, mobile: 3 } as const;
 /** The point the camera walks towards, in design pixels. */
 const EYE = { desktop: [780, 425], mobile: [195, 400] } as const;
 
+/** Krishna fades in on the way to the second scene, and out on the way to the third. */
+const DARSHAN: Curve = [[0.5, 0], [0.86, 1], [1.08, 1], [1.42, 0]];
+
 export const layers: Layer[] = [
   {
     id: "sky", ratio: 3 / 2, anchor: "center",
@@ -79,10 +82,10 @@ export const layers: Layer[] = [
   },
   {
     id: "krishna", ratio: 1, anchor: "center",
-    // Drawn in front of the trees and lotuses, so no leaf ever covers him. He waits
-    // outside the frame, comes in from the right, and the path runs past his side.
-    desktop: { box: [720, 215, 570], at: 1, z: 2.05, dx: [[0, 1420], [0.35, 760], [0.85, 0], [1.05, 0], [1.3, 150], [1.75, 620]] },
-    mobile: { box: [0, 262, 390], at: 1, z: 2.05, dx: [[0, 640], [0.35, 330], [0.85, 0], [1.05, 0], [1.3, 110], [1.75, 440]] },
+    // Drawn in front of the trees and lotuses, so no leaf ever covers him. He appears
+    // where he stands, rising a little out of the light, and lifts away into it again.
+    desktop: { box: [720, 215, 570], at: 1, z: 2.05, dx: [[0.5, 107], [0.75, 53], [1, 0]], dy: [[0.5, 70], [0.88, 0], [1.08, 0], [1.42, -60]], show: DARSHAN, still: DARSHAN },
+    mobile: { box: [0, 262, 390], at: 1, z: 2.05, dy: [[0.5, 50], [0.88, 0], [1.08, 0], [1.42, -44]], show: DARSHAN, still: DARSHAN },
   },
   {
     // The second bank of lotuses: the camera comes down to the water and crosses it.
