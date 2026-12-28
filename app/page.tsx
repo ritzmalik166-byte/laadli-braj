@@ -1,0 +1,85 @@
+import Loader from "@/components/Loader";
+import Story from "@/components/Story";
+import KrishnaArch from "@/components/KrishnaArch";
+import Words from "@/components/Words";
+import Picture from "@/components/Picture";
+import MasterPlan from "@/components/MasterPlan";
+import BrajMap from "@/components/BrajMap";
+import Amenities from "@/components/Amenities";
+import VisitForm from "@/components/VisitForm";
+import { projects, site, stats } from "@/lib/site";
+
+export default function Home() {
+  return (
+    <main>
+      <Loader />
+      <Story />
+
+      <section className="section about" id="story">
+        <div className="container about-row">
+          <KrishnaArch />
+          <div className="about-text">
+            <h2 data-scrub><Words>A home is not just a place to live. It is a place to belong.</Words></h2>
+            <p className="lead" data-reveal>Laadli Group is a real estate developer rooted in Vrindavan. We plan communities where devotion, comfort and modern living sit side by side, with peace, good connections and long-term value for the families who move in.</p>
+            <dl className="numbers" data-reveal>
+              {stats.map(([v, l]) => <div key={l}><dt>{l}</dt><dd data-count>{v}</dd></div>)}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section className="section projects" id="projects">
+        <div className="container">
+          <div className="head-row">
+            <h2 data-scrub><Words>Find your community</Words></h2>
+            <a className="link" href={site.live}>View all projects</a>
+          </div>
+          <div className="cards">
+            {projects.map((p) => (
+              <article className="card" key={p.name} data-scrub>
+                <div className="arch card-pic"><Picture name={p.image} alt={p.alt} sizes="(max-width: 767px) 300vw, 1230px" /></div>
+                <div>
+                  <h3>{p.name}</h3>
+                  <p className="card-type">{p.type}</p>
+                  <p>{p.text}</p>
+                </div>
+                <a className="link" href={p.href} data-community={p.name}>{p.link}</a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <MasterPlan />
+
+      <section className="section amenities" id="amenities">
+        <div className="container">
+          <div className="head-row">
+            <h2 data-scrub><Words>{"Everyday life,\nwith room to breathe"}</Words></h2>
+            <p className="amenities-note"><span className="for-mouse">Hover over a panel to open it.</span><span className="for-touch">Tap a panel to open it.</span> Each one leads to photos and details.</p>
+          </div>
+          <Amenities />
+        </div>
+      </section>
+
+      <section className="location" id="location" data-pan>
+        <img className="location-sky" src="/art/sky.webp" alt="" loading="lazy" />
+        <img className="location-grove" src="/art/grove.webp" alt="" loading="lazy" />
+        <BrajMap />
+      </section>
+
+      <section className="visit" id="visit" data-pan>
+        <Picture className="visit-bg" name="night" alt="" />
+        <div className="container visit-row">
+          <div className="visit-text">
+            <h2 data-scrub><Words>Come and see it for yourself</Words></h2>
+            <p>Walk the avenues, sit by the water and ask us anything. We will plan the visit around your day.</p>
+            <a className="visit-phone" href={site.phone.href}>{site.phone.display}</a>
+            <a className="visit-email" href={`mailto:${site.email}`}>{site.email}</a>
+          </div>
+          <VisitForm />
+        </div>
+      </section>
+    </main>
+  );
+}
