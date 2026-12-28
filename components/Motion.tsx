@@ -22,7 +22,23 @@ export default function Motion() {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
     if (!reduce) {
-      lenis = new Lenis({ lerp: 0.08, wheelMultiplier: 0.95 });
+      // The opening story moves at a walking pace: each turn of the wheel counts
+      // for less, and a hard spin cannot run far ahead of the picture.
+      const PACE = 0.6, AHEAD = 0.22;
+      const story = document.getElementById("top");
+      lenis = new Lenis({
+        lerp: 0.08, wheelMultiplier: 0.95,
+        virtualScroll: (d) => {
+          if (!lenis || !story || !d.event.type.includes("wheel") || d.event.ctrlKey) return true;
+          const end = story.offsetTop + story.offsetHeight - innerHeight;
+          if (lenis.scroll > end || (lenis.scroll > end - 2 && d.deltaY > 0)) return true;
+          const ahead = lenis.targetScroll - lenis.scroll, most = innerHeight * AHEAD;
+          const step = Math.max(Math.min(0, -most - ahead), Math.min(Math.max(0, most - ahead), d.deltaY * PACE));
+          // Never exactly 0: Lenis would let go and the browser would scroll by itself.
+          if (d.deltaY) d.deltaY = step || Math.sign(d.deltaY) * 0.01;
+          return true;
+        },
+      });
       const loop = (t: number) => { lenis?.raf(t); raf = requestAnimationFrame(loop); };
       raf = requestAnimationFrame(loop);
     }

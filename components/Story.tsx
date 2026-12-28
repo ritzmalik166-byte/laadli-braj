@@ -44,12 +44,40 @@ export default function Story() {
     let raf = 0, p = -1, wind = 0, near = true, lookX = 0, lookY = 0, aimX = 0, aimY = 0, startY = 0, endY = 0, last = 0;
     const mode = (): Mode => (mobile.matches ? "mobile" : "desktop");
 
+    // On wide screens the first text travels to the second one's place and
+    // becomes it on the way: heading to heading, paragraph to paragraph. A soft
+    // edge sweeps across, old words ahead of it and new words behind it.
+    type Box = { el: HTMLElement; x: number; y: number; w: number; size: number };
+    let pairs: [Box, Box][] = [];
+    const boxOf = (c: HTMLElement, tag: string): Box => {
+      const t = c.querySelector<HTMLElement>(tag)!;
+      return { el: t, x: c.offsetLeft + t.offsetLeft + t.offsetWidth / 2, y: c.offsetTop + t.offsetTop + t.offsetHeight / 2, w: t.offsetWidth, size: parseFloat(getComputedStyle(t).fontSize) };
+    };
+    const travel = () => {
+      const t = smooth(0.12, 0.88, p), mix = (a: number, b: number) => a + (b - a) * t;
+      for (const pair of pairs) {
+        const x = mix(pair[0].x, pair[1].x), y = mix(pair[0].y, pair[1].y), size = mix(pair[0].size, pair[1].size);
+        const turn = smooth(0.22, 0.78, t), soft = size * 1.2;
+        const half = Math.max(...pair.map((b) => (b.w * size) / b.size)) / 2 + soft, front = -half + 2 * half * turn;
+        pair.forEach((b, i) => {
+          const k = size / b.size, at = (n: number) => `${(b.w / 2 + (front + n) / k).toFixed(1)}px`;
+          const gone = i ? turn === 0 : turn === 1;
+          const mask = turn === 0 || turn === 1 ? "none" : `linear-gradient(90deg, ${i ? "#000" : "transparent"} ${at(i ? -soft : 0)}, ${i ? "transparent" : "#000"} ${at(i ? 0 : soft)})`;
+          b.el.style.transform = `translate3d(${(x - b.x).toFixed(1)}px, ${(y - b.y).toFixed(1)}px, 0) scale(${k.toFixed(4)})`;
+          b.el.style.opacity = gone ? "0" : "1";
+          b.el.style.maskImage = mask;
+        });
+      }
+    };
+
     // The buttons sit under the first heading, then settle at the bottom centre.
     const measure = () => {
       actions.style.transform = "";
       const first = copies[0];
       startY = first.offsetTop + first.offsetHeight + 30;
       endY = actions.offsetTop;
+      for (const b of pairs.flat()) b.el.removeAttribute("style");
+      pairs = mode() === "desktop" ? [["h1", "h2"], ["p", "p"]].map(([a, b]) => [boxOf(copies[0], a), boxOf(copies[1], b)]) : [];
     };
 
     const draw = () => {
@@ -65,10 +93,16 @@ export default function Story() {
       copies.forEach((c) => {
         const n = Number(c.dataset.scene);
         const s = copyAt(n, p);
+        // While the pair travels together, only the second text's exit is its own.
+        if (pairs.length && (n === 0 || (n === 1 && p <= 1))) {
+          c.style.opacity = "1"; c.style.transform = "none"; c.style.setProperty("--p", "1");
+          return;
+        }
         c.style.opacity = String(s.opacity);
         c.style.setProperty("--p", String(p <= n ? Math.min(1, s.opacity * 1.05) : 1));
         c.style.transform = `translate3d(0, ${s.shift}px, 0) scale(${s.near})`;
       });
+      travel();
       if (m === "desktop") actions.style.transform = `translate3d(0, ${((startY - endY) * (1 - settled(p))).toFixed(1)}px, 0)`;
       const h = Math.max(0, 1 - p / 0.25);
       hint.style.opacity = String(h);
@@ -103,7 +137,7 @@ export default function Story() {
       const t = target();
       const dt = Math.min(50, now - last || 16);
       last = now;
-      const next = p < 0 || reduce.matches ? t : p + (t - p) * (1 - Math.exp(-dt / 70));
+      const next = p < 0 || reduce.matches ? t : p + (t - p) * (1 - Math.exp(-dt / 180));
       const done = Math.abs(t - next) < 0.0005;
       const speed = ((done ? t : next) - p) / dt;
       wind += (Math.max(-1, Math.min(1, speed * 260)) - wind) * (1 - Math.exp(-dt / 260));
@@ -167,7 +201,7 @@ export default function Story() {
   const jump = (i: number) => {
     const el = root.current!;
     const stage = el.querySelector<HTMLElement>(".story-stage")!;
-    scrollToY(el.offsetTop + ((el.offsetHeight - stage.offsetHeight) * i) / LAST.desktop);
+    scrollToY(el.offsetTop + ((el.offsetHeight - stage.offsetHeight) * i) / LAST.desktop, 2.6);
   };
 
   return (

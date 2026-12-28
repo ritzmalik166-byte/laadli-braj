@@ -3,7 +3,7 @@
   --s  one design pixel of the picture, sized so the scene covers the screen
   --u  one design pixel of the copy, sized so the words always fit
 */
-.story { --s: max(100vw / 1440, 100vh / 900); --u: min(100vw / 1440, 100vh / 900, 1.35px); position: relative; height: 560vh; background: var(--ivory); }
+.story { --s: max(100vw / 1440, 100vh / 900); --u: min(100vw / 1440, 100vh / 900, 1.35px); position: relative; height: 760vh; background: var(--ivory); }
 .story-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .story-art { position: absolute; inset: 0; }
 
@@ -23,6 +23,8 @@
 .story-copy h1, .story-copy h2 { font-size: max(32px, 48 * var(--u)); line-height: 1.125; letter-spacing: -.005em; }
 .story-copy p { font-size: max(16px, 18 * var(--u)); line-height: 1.667; margin: max(10px, 18 * var(--u)) auto 0; }
 .story-copy.is-later { opacity: 0; }
+/* Room for the tails of g and j while one heading is wiped into the next. */
+.story-copy--1 h1, .story-copy--2 h2 { padding-block: .2em; margin-block: -.2em; }
 .story-copy--1 { top: calc(84px + 130 * var(--u)); width: max(480px, 560 * var(--u)); }
 .story-copy--1 h1 { font-size: max(42px, 64 * var(--u)); line-height: 1.0625; letter-spacing: -.01em; }
 .story-copy--1 p { width: max(450px, 500 * var(--u)); }
@@ -48,7 +50,7 @@ html:not(.is-ready) .story-actions { bottom: auto; top: calc(84px + 374 * var(--
 
 /* Phones and tall tablets: two scenes, fewer layers, buttons at the thumb. */
 @media (max-width: 767px), (max-aspect-ratio: 4/5) {
-  .story { --s: max(100vw / 390, 100lvh / 844); height: calc(100lvh + 300svh); }
+  .story { --s: max(100vw / 390, 100lvh / 844); height: calc(100lvh + 440svh); }
   .story-stage { height: 100lvh; }
   .layer { left: calc(50% - 195 * var(--s)); width: calc(var(--mw) * var(--s)); transform: var(--mt); opacity: var(--mo); }
   .layer--top { top: min(0px, 60px - 56 * var(--s)); }
