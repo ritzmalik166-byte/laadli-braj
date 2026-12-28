@@ -32,8 +32,9 @@ export default function Home() {
         <div className="container">
           <div className="head-row">
             <h2 data-scrub><Words>Find your community</Words></h2>
-            <a className="link" href="/projects/">View all projects</a>
+            <p>View all projects</p>
           </div>
+          <div className="scroll-cue" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M5 12l7 7 7-7" /></svg></div>
           <div className="cards">
             {projects.map((p) => (
               <article className="card" key={p.name} data-scrub>
