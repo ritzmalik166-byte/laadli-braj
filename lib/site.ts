@@ -36,13 +36,13 @@ export const projects = [
     name: "Laadli Govindvan", image: "govindvan", alt: "The carved sandstone entrance of Laadli Govindvan at dusk",
     type: "Residential plots, Vrindavan",
     text: "A gated plotted community behind a carved sandstone entrance, close to the temples of Vrindavan.",
-    link: "See Govindvan", href: `${live}/laadli-govindvan.html`,
+    link: "See Govindvan", href: "/laadli-govindvan/",
   },
   {
     name: "Laadli Shyamavan", image: "shyamavan", alt: "The lit entrance gate of Laadli Shyamavan",
     type: "Plotted development, Khatu Shyam",
     text: "An integrated enclave of wide, tree-lined avenues and botanical gardens.",
-    link: "See Shyamavan", href: `${live}/laadli-shyamavan.html`,
+    link: "See Shyamavan", href: "/laadli-shyamavan/",
   },
   {
     name: "Laadli Radhavan", image: "radhavan", alt: "Artist’s impression of a garden pavilion at Laadli Radhavan",

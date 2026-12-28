@@ -73,7 +73,7 @@ export const layers: Layer[] = [
   {
     id: "tree-right", ratio: 2 / 3, anchor: "top",
     desktop: { box: [850, 40, 660], z: 1.9 },
-    mobile: { box: [112, 56, 420], z: 1.9 },
+    mobile: { box: [50, 56, 420], z: 1.9 },
   },
   {
     id: "lotus", ratio: 16 / 9, anchor: "bottom",

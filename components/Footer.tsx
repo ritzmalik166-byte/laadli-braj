@@ -11,16 +11,16 @@ export default function Footer() {
           <div><h3>Noida office</h3><p>2B, Tapasya Corp Heights, Sector 126,</p><p>Noida, Uttar Pradesh 201313</p></div>
           <nav aria-label="Projects">
             <h3>Projects</h3>
-            <a href={`${site.live}/laadli-govindvan.html`}>Laadli Govindvan</a>
-            <a href={`${site.live}/laadli-shyamavan.html`}>Laadli Shyamavan</a>
-            <a href="/#projects">Laadli Radhavan</a>
+            <a href="/laadli-govindvan/">Laadli Govindvan</a>
+            <a href="/laadli-shyamavan/">Laadli Shyamavan</a>
+            <a href="/laadli-radhavan/">Laadli Radhavan</a>
           </nav>
           <nav aria-label="Company">
             <h3>Company</h3>
-            <a href={`${site.live}/our-story.html`}>About us</a>
-            <a href="https://www.linkedin.com/company/laadligroup/">News and media</a>
-            <a href={`${site.live}/careers.html`}>Careers</a>
-            <a href={`${site.live}/contact.html`}>Contact</a>
+            <a href="/about-us/">About us</a>
+            <a href="/news-and-media/">News and media</a>
+            <a href="/careers/">Careers</a>
+            <a href="/contact/">Contact</a>
           </nav>
         </div>
         <div className="footer-legal">

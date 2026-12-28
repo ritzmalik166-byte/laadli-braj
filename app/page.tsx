@@ -32,7 +32,7 @@ export default function Home() {
         <div className="container">
           <div className="head-row">
             <h2 data-scrub><Words>Find your community</Words></h2>
-            <a className="link" href={site.live}>View all projects</a>
+            <a className="link" href="/projects/">View all projects</a>
           </div>
           <div className="cards">
             {projects.map((p) => (

@@ -233,5 +233,185 @@
     "Phone: +91 703-703-0598"
    ]
   ]
+ },
+ "projects": {
+  "title": "Our projects",
+  "blocks": [
+   [
+    "p",
+    "Laadli Group builds residential communities in Vrindavan, planned around trees, water and quiet mornings."
+   ],
+   [
+    "h2",
+    "Laadli Govindvan"
+   ],
+   [
+    "p",
+    "Residential plots, Vrindavan. A gated plotted community behind a carved sandstone entrance, close to the temples of Vrindavan."
+   ],
+   [
+    "h2",
+    "Laadli Shyamavan"
+   ],
+   [
+    "p",
+    "Plotted development, Khatu Shyam. An integrated enclave of wide, tree-lined avenues and botanical gardens."
+   ],
+   [
+    "h2",
+    "Laadli Radhavan"
+   ],
+   [
+    "p",
+    "Coming soon, Vrindavan. Our next community in the land of Shri Krishna. Pre-launch registrations are open."
+   ]
+  ]
+ },
+ "laadli-govindvan": {
+  "title": "Laadli Govindvan",
+  "blocks": [
+   [
+    "p",
+    "Residential plots, Vrindavan."
+   ],
+   [
+    "p",
+    "A gated plotted community behind a carved sandstone entrance, close to the temples of Vrindavan."
+   ],
+   [
+    "h2",
+    "Enquire"
+   ],
+   [
+    "p",
+    "Call +91 70370 30598 or write to info@laadligroup.com to plan a site visit."
+   ]
+  ]
+ },
+ "laadli-shyamavan": {
+  "title": "Laadli Shyamavan",
+  "blocks": [
+   [
+    "p",
+    "Plotted development, Khatu Shyam."
+   ],
+   [
+    "p",
+    "An integrated enclave of wide, tree-lined avenues and botanical gardens."
+   ],
+   [
+    "h2",
+    "Enquire"
+   ],
+   [
+    "p",
+    "Call +91 70370 30598 or write to info@laadligroup.com to plan a site visit."
+   ]
+  ]
+ },
+ "laadli-radhavan": {
+  "title": "Laadli Radhavan",
+  "blocks": [
+   [
+    "p",
+    "Coming soon, Vrindavan."
+   ],
+   [
+    "p",
+    "Our next community in the land of Shri Krishna. Pre-launch registrations are open."
+   ],
+   [
+    "h2",
+    "Register interest"
+   ],
+   [
+    "p",
+    "Call +91 70370 30598 or write to info@laadligroup.com to register."
+   ]
+  ]
+ },
+ "about-us": {
+  "title": "About us",
+  "blocks": [
+   [
+    "p",
+    "Laadli Group (Laadli Infra Private Limited) builds residential communities in Vrindavan, planned around trees, water and quiet mornings."
+   ],
+   [
+    "h2",
+    "In numbers"
+   ],
+   [
+    "p",
+    "5+ projects delivered, 1200+ happy families, 50+ acres developed and 75+ team members."
+   ]
+  ]
+ },
+ "news-and-media": {
+  "title": "News and media",
+  "blocks": [
+   [
+    "p",
+    "News, updates and media coverage from Laadli Group will appear here."
+   ],
+   [
+    "h2",
+    "Media enquiries"
+   ],
+   [
+    "p",
+    "Write to info@laadligroup.com."
+   ]
+  ]
+ },
+ "careers": {
+  "title": "Careers",
+  "blocks": [
+   [
+    "p",
+    "We are always glad to hear from people who want to build homes in Braj with us."
+   ],
+   [
+    "h2",
+    "Apply"
+   ],
+   [
+    "p",
+    "Send your CV to info@laadligroup.com with the role you are interested in."
+   ]
+  ]
+ },
+ "contact": {
+  "title": "Contact",
+  "blocks": [
+   [
+    "h2",
+    "Get in touch"
+   ],
+   [
+    "p",
+    "Phone: +91 70370 30598"
+   ],
+   [
+    "p",
+    "Email: info@laadligroup.com"
+   ],
+   [
+    "h2",
+    "Corporate office"
+   ],
+   [
+    "p",
+    "Near Omaxe Eternity, Vrindavan, Uttar Pradesh 281121"
+   ],
+   [
+    "h2",
+    "Noida office"
+   ],
+   [
+    "p",
+    "2B, Tapasya Corp Heights, Sector 126, Noida, Uttar Pradesh 201313"
+   ]
+  ]
  }
 }
