@@ -1,5 +1,6 @@
 "use client";
 
+import { scrollToY } from "@/components/Motion";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import Words from "@/components/Words";
 import { site } from "@/lib/site";
@@ -115,6 +116,15 @@ export default function BrajMap() {
     const away = (e: PointerEvent) => { if (!(e.target as Element).closest(".bm-pop, .bm-place, .bm-home, .bm-list")) setOpen(null); };
     addEventListener("keydown", key); addEventListener("pointerdown", away);
     return () => { removeEventListener("keydown", key); removeEventListener("pointerdown", away); };
+  }, [open]);
+  // Bring the card into view when it opens under the header or off the screen.
+  useEffect(() => {
+    const card = open === null ? null : sheet.current?.querySelector<HTMLElement>(".bm-pop");
+    if (!card) return;
+    const top = sheet.current!.getBoundingClientRect().top + card.offsetTop, bottom = top + card.offsetHeight;
+    const head = (document.querySelector("header")?.offsetHeight ?? 0) + 14;
+    const by = top < head ? top - head : Math.max(0, Math.min(bottom + 14 - innerHeight, top - head));
+    if (by) scrollToY(scrollY + by, 0.8);
   }, [open]);
   const map = useRef<SVGSVGElement>(null);
   // The map lives only while it is on screen, and rests when less motion is asked for.

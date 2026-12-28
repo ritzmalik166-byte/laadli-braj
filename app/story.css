@@ -90,40 +90,46 @@ html:not(.is-ready) .story-actions { bottom: auto; top: calc(84px + 374 * var(--
   It shows only when the script in the page asks for it, and leaves by itself
   after a while if that script never finishes.
 */
-.loader { --b: 0; --f: 0; --lift: 0; display: none; position: fixed; z-index: 50; inset: 0; overflow: hidden; background: #050d14; color: var(--paper); touch-action: none; animation: loader-leave .8s 15s forwards; }
+.loader { --b: 0; --lift: 0; display: none; position: fixed; z-index: 50; inset: 0; overflow: hidden; background: var(--ivory); color: var(--navy); touch-action: none; animation: loader-leave .8s 15s forwards; }
 .is-loading .loader { display: grid; place-items: center; }
-/* The ghats at night: nearly black at first, lit as the grove arrives, drawing slowly nearer. */
-.loader-scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; opacity: 0; filter: saturate(.8); transform: translate3d(0, calc(var(--lift) * -6vh), 0) scale(calc(1.14 - var(--b) * .1)); transition: opacity 1.6s ease-out; will-change: transform; }
+/* The ghats at dawn, the first scene's own sky, drawing slowly nearer as the mist clears. */
+.loader-scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; opacity: 0; transform: translate3d(0, calc(3vh - var(--b) * 3vh - var(--lift) * 6vh), 0) scale(calc(1.12 - var(--b) * .08)); transition: opacity 1.6s ease-out; will-change: transform; }
 .loader-scene.is-in { opacity: 1; }
-/* Night falls back as the lamps come up; it never burns quite steady. */
-.loader-dark { position: absolute; inset: 0; background: #050d14; opacity: calc(.86 - var(--b) * .5 - var(--f) * .03); will-change: opacity; }
-/* Darkness at the edges, a lamp's warmth at the centre, and the grain of film over it all. */
+/* River mist: a still layer that thins with the loading, and two slow banks that drift across. */
+.loader-mist { position: absolute; inset: 0; background: var(--ivory); opacity: calc(.9 - var(--b) * .52); will-change: opacity; }
+.loader-mist i { position: absolute; left: -40%; width: 180%; height: 46%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 251 242 / .95), rgb(255 251 242 / 0)); will-change: transform; animation: loader-drift 26s ease-in-out infinite alternate; }
+.loader-mist i:first-child { top: 46%; }
+.loader-mist i:last-child { top: 8%; height: 34%; opacity: .7; animation-duration: 34s; animation-direction: alternate-reverse; }
+/* Warm paper at the edges, the morning sun's warmth to one side, and a fine grain over it all. */
 .loader-veil { position: absolute; inset: 0; pointer-events: none; overflow: hidden;
   background:
-    radial-gradient(60vmax 46vmax at 50% 52%, rgb(255 176 92 / .1), transparent 70%),
-    radial-gradient(120vmax 90vmax at 50% 50%, transparent 30%, rgb(3 9 14 / .82) 100%),
-    linear-gradient(rgb(5 13 20 / .35), rgb(5 13 20 / .1) 40%, rgb(5 13 20 / .55)); }
-.loader-veil::after { content: ""; position: absolute; inset: -80px; opacity: .5; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 180px; animation: loader-grain .8s steps(4) infinite; will-change: transform; }
+    radial-gradient(48vmax 38vmax at 70% 30%, rgb(255 214 150 / calc(.12 + var(--b) * .16)), transparent 70%),
+    radial-gradient(130vmax 95vmax at 50% 50%, transparent 45%, rgb(232 220 196 / .7) 100%); }
+.loader-veil::after { content: ""; position: absolute; inset: -80px; opacity: .55; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .15 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 180px; animation: loader-grain .8s steps(4) infinite; will-change: transform; }
 .loader-middle { position: relative; display: flex; flex-direction: column; align-items: center; width: min(86vw, 520px); text-align: center; transform: translate3d(0, calc(var(--lift) * -10vh), 0); transition: opacity .9s ease-in; }
-.loader-eyebrow { font: 500 11px/16px var(--body); letter-spacing: .34em; text-transform: uppercase; color: rgb(236 201 138 / .8); opacity: 0; animation: loader-in 1.6s 1.9s ease-out forwards; }
+.loader-eyebrow { font: 600 11px/16px var(--body); letter-spacing: .34em; text-transform: uppercase; color: var(--gold-deep); opacity: 0; animation: loader-in 1.6s 1.9s ease-out forwards; }
 .loader-eyebrow span { margin-inline: .5em; }
-.loader-name { margin-top: 14px; font: 500 clamp(44px, 11vw, 76px)/1 var(--display); letter-spacing: .015em; white-space: nowrap; text-shadow: 0 2px 24px rgb(0 0 0 / .45); }
+.loader-name { margin-top: 14px; font: 500 clamp(44px, 11vw, 76px)/1 var(--display); letter-spacing: .015em; white-space: nowrap; color: var(--navy); text-shadow: 0 0 28px rgb(255 251 242 / .9), 0 0 8px rgb(255 251 242 / .8); }
 .loader-name span { display: inline-block; opacity: 0; filter: blur(6px); transform: translateY(.18em); animation: loader-letter 1.4s calc(.35s + var(--i) * .11s) cubic-bezier(.2, .6, .2, 1) forwards; }
-.loader-rule { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 30px; font: 500 12px/16px var(--body); letter-spacing: .14em; text-transform: uppercase; color: rgb(201 216 216 / .7); opacity: 0; animation: loader-in 1.4s 1.2s ease-out forwards; }
-.loader-rule i { position: relative; flex: 1; height: 1px; background: rgb(201 216 216 / .2); }
-.loader-rule i::after { content: ""; position: absolute; inset: 0; background: #ecc98a; transform: scaleX(var(--b)); transform-origin: 0 50%; }
-.loader-count { min-width: 3ch; font-variant-numeric: tabular-nums; letter-spacing: .08em; color: #ecc98a; }
+.loader-rule { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 30px; font: 600 12px/16px var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--slate); opacity: 0; animation: loader-in 1.4s 1.2s ease-out forwards; }
+.loader-hour { min-width: 9.5em; text-align: left; transition: opacity .45s, filter .45s; }
+.loader-hour.is-changing { opacity: 0; filter: blur(3px); }
+.loader-rule i { position: relative; flex: 1; height: 1px; background: rgb(23 43 58 / .16); }
+.loader-rule i::after { content: ""; position: absolute; inset: 0; background: var(--gold-deep); transform: scaleX(var(--b)); transform-origin: 0 50%; }
+.loader-count { min-width: 3ch; font-variant-numeric: tabular-nums; letter-spacing: .08em; color: var(--gold-deep); }
 .loader.is-open .loader-middle { opacity: 0; }
 /* The grove draws near as the curtain lifts. */
 .is-loading .story-art, .is-loading .story-living { scale: 1.16; transform-origin: 54% 47%; }
 .is-opening .story-art, .is-opening .story-living { scale: 1; transition: scale 2.6s cubic-bezier(.2, .7, .2, 1); }
 @keyframes loader-letter { to { opacity: 1; filter: blur(0); transform: none; } }
 @keyframes loader-in { to { opacity: 1; } }
+@keyframes loader-drift { from { transform: translate3d(-8%, 0, 0); } to { transform: translate3d(8%, -3%, 0); } }
 @keyframes loader-grain { 0% { transform: translate3d(0, 0, 0); } 25% { transform: translate3d(-40px, 30px, 0); } 50% { transform: translate3d(60px, -20px, 0); } 75% { transform: translate3d(-20px, -50px, 0); } }
 @keyframes loader-leave { to { opacity: 0; visibility: hidden; } }
-@media (max-width: 480px) { .loader-rule { gap: 10px; font-size: 11px; } .loader-eyebrow { letter-spacing: .26em; } }
+@media (max-width: 767px) { .loader-scene { object-position: 73% 50%; } }
+@media (max-width: 480px) { .loader-rule { gap: 10px; font-size: 11px; } .loader-hour { min-width: 8.6em; } .loader-eyebrow { letter-spacing: .26em; } }
 @media (prefers-reduced-motion: reduce) {
-  .loader-veil::after { animation: none; }
+  .loader-veil::after, .loader-mist i { animation: none; }
   .loader-name span, .loader-eyebrow, .loader-rule { animation: none; opacity: 1; filter: none; transform: none; }
   .loader-scene { transform: none; }
   .is-loading .story-art, .is-loading .story-living { scale: 1; transition: none; }
