@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { LAST, artOf, baseWidth, copyAt, layerAt, layers, sceneAt, settled, type Mode } from "@/lib/story";
+import { LAST, artOf, baseWidth, copyAt, layerAt, layers, sceneAt, type Mode } from "@/lib/story";
 import { createLiving } from "@/lib/living";
 import { scrollToY } from "./Motion";
 import Words from "./Words";
@@ -44,30 +44,28 @@ export default function Story() {
     let raf = 0, p = -1, wind = 0, near = true, lookX = 0, lookY = 0, aimX = 0, aimY = 0, startY = 0, endY = 0, last = 0;
     const mode = (): Mode => (mobile.matches ? "mobile" : "desktop");
 
-    // On wide screens the first text travels to the second one's place and
-    // becomes it on the way: heading to heading, paragraph to paragraph. A soft
-    // edge sweeps across, old words ahead of it and new words behind it.
-    type Box = { el: HTMLElement; x: number; y: number; w: number; size: number };
-    let pairs: [Box, Box][] = [];
+    // On wide screens the words change as in the Figma prototype (Smart Animate,
+    // ease in and out, 1.4s): each text moves and resizes into the next one's
+    // place while the two dissolve. Scrolling starts the change and time finishes
+    // it, so it is never left halfway. `said` is the scene the words are at.
+    const CHANGE = 1400;
+    type Box = { el: HTMLElement; x: number; y: number; size: number };
+    let boxes: Box[][] = [], said = -1, scene = 0;
+    const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
     const boxOf = (c: HTMLElement, tag: string): Box => {
       const t = c.querySelector<HTMLElement>(tag)!;
-      return { el: t, x: c.offsetLeft + t.offsetLeft + t.offsetWidth / 2, y: c.offsetTop + t.offsetTop + t.offsetHeight / 2, w: t.offsetWidth, size: parseFloat(getComputedStyle(t).fontSize) };
+      return { el: t, x: c.offsetLeft + t.offsetLeft + t.offsetWidth / 2, y: c.offsetTop + t.offsetTop + t.offsetHeight / 2, size: parseFloat(getComputedStyle(t).fontSize) };
     };
-    const travel = () => {
-      const t = smooth(0.12, 0.88, p), mix = (a: number, b: number) => a + (b - a) * t;
-      for (const pair of pairs) {
-        const x = mix(pair[0].x, pair[1].x), y = mix(pair[0].y, pair[1].y), size = mix(pair[0].size, pair[1].size);
-        const turn = smooth(0.22, 0.78, t), soft = size * 1.2;
-        const half = Math.max(...pair.map((b) => (b.w * size) / b.size)) / 2 + soft, front = -half + 2 * half * turn;
-        pair.forEach((b, i) => {
-          const k = size / b.size, at = (n: number) => `${(b.w / 2 + (front + n) / k).toFixed(1)}px`;
-          const gone = i ? turn === 0 : turn === 1;
-          const mask = turn === 0 || turn === 1 ? "none" : `linear-gradient(90deg, ${i ? "#000" : "transparent"} ${at(i ? -soft : 0)}, ${i ? "transparent" : "#000"} ${at(i ? 0 : soft)})`;
-          b.el.style.transform = `translate3d(${(x - b.x).toFixed(1)}px, ${(y - b.y).toFixed(1)}px, 0) scale(${k.toFixed(4)})`;
-          b.el.style.opacity = gone ? "0" : "1";
-          b.el.style.maskImage = mask;
-        });
-      }
+    const speak = () => {
+      const from = Math.min(boxes.length - 2, Math.floor(said)), t = ease(said - from);
+      boxes.forEach((parts, n) => parts.forEach((b, k) => {
+        const shown = n === from ? 1 - t : n === from + 1 ? t : 0;
+        b.el.style.opacity = shown.toFixed(3);
+        if (!shown) return;
+        const a = boxes[from][k], z = boxes[from + 1][k], mix = (u: number, v: number) => u + (v - u) * t;
+        b.el.style.transform = `translate3d(${(mix(a.x, z.x) - b.x).toFixed(1)}px, ${(mix(a.y, z.y) - b.y).toFixed(1)}px, 0) scale(${(mix(a.size, z.size) / b.size).toFixed(4)})`;
+      }));
+      actions.style.transform = `translate3d(0, ${((startY - endY) * (1 - ease(Math.min(1, said)))).toFixed(1)}px, 0)`;
     };
 
     // The buttons sit under the first heading, then settle at the bottom centre.
@@ -76,8 +74,9 @@ export default function Story() {
       const first = copies[0];
       startY = first.offsetTop + first.offsetHeight + 30;
       endY = actions.offsetTop;
-      for (const b of pairs.flat()) b.el.removeAttribute("style");
-      pairs = mode() === "desktop" ? [["h1", "h2"], ["p", "p"]].map(([a, b]) => [boxOf(copies[0], a), boxOf(copies[1], b)]) : [];
+      for (const b of boxes.flat()) b.el.removeAttribute("style");
+      boxes = mode() === "desktop" ? copies.map((c) => [boxOf(c, "h1, h2"), boxOf(c, "p")]) : [];
+      if (boxes.length) for (const c of copies) { c.style.opacity = "1"; c.style.transform = "none"; c.style.setProperty("--p", "1"); }
     };
 
     const draw = () => {
@@ -90,20 +89,14 @@ export default function Story() {
         a.el.style.opacity = String(s.opacity);
         a.el.style.visibility = s.opacity ? "visible" : "hidden";
       }
-      copies.forEach((c) => {
+      if (!boxes.length) copies.forEach((c) => {
         const n = Number(c.dataset.scene);
         const s = copyAt(n, p);
-        // While the pair travels together, only the second text's exit is its own.
-        if (pairs.length && (n === 0 || (n === 1 && p <= 1))) {
-          c.style.opacity = "1"; c.style.transform = "none"; c.style.setProperty("--p", "1");
-          return;
-        }
         c.style.opacity = String(s.opacity);
         c.style.setProperty("--p", String(p <= n ? Math.min(1, s.opacity * 1.05) : 1));
         c.style.transform = `translate3d(0, ${s.shift}px, 0) scale(${s.near})`;
       });
-      travel();
-      if (m === "desktop") actions.style.transform = `translate3d(0, ${((startY - endY) * (1 - settled(p))).toFixed(1)}px, 0)`;
+      if (boxes.length) speak();
       const h = Math.max(0, 1 - p / 0.25);
       hint.style.opacity = String(h);
       hint.style.transform = `translate3d(0, ${((1 - h) * 60).toFixed(1)}px, 0)`;
@@ -145,10 +138,17 @@ export default function Story() {
       lookX += (aimX - lookX) * turn; lookY += (aimY - lookY) * turn;
       const moved = p !== (done ? t : next);
       p = done ? t : next;
-      if (moved) draw();
+      // A little past halfway, so resting between two scenes never flickers.
+      if (Math.abs(p - scene) > 0.52) scene = Math.round(p);
+      const telling = said !== scene;
+      if (telling) {
+        const step = (dt / CHANGE) * Math.max(1, Math.abs(scene - said));
+        said = reduce.matches || Math.abs(scene - said) <= step ? scene : said + Math.sign(scene - said) * step;
+      }
+      if (moved || telling) draw();
       const alive = near && stage.classList.contains("is-living");
       if (alive) paint(now);
-      raf = done && !alive ? 0 : requestAnimationFrame(tick);
+      raf = done && !alive && said === scene ? 0 : requestAnimationFrame(tick);
     };
     const wake = () => { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } };
     // Moving the mouse looks around a little.
@@ -158,7 +158,7 @@ export default function Story() {
     io.observe(stage);
     const ready = new MutationObserver(() => { draw(); wake(); });
     ready.observe(stage, { attributes: true, attributeFilter: ["class"] });
-    const snap = () => { p = target(); draw(); };
+    const snap = () => { p = target(); said = scene = Math.round(p); draw(); };
     const reset = () => {
       living?.need(ids(mode())); wakeUp();
       layers.forEach((l, i) => arts[i].el.removeAttribute("style"));

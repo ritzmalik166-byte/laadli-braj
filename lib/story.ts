@@ -48,12 +48,6 @@ export const layers: Layer[] = [
     mobile: { box: [-335, 262, 1000], z: 4.1, bend: [[0, 0], [3, 0.5]] },
   },
   {
-    id: "krishna", ratio: 1, anchor: "center",
-    // Hidden behind the peacock's tree at first; the branches part, and the path runs past his side.
-    desktop: { box: [720, 215, 570], at: 1, z: 2.05, dx: [[0, 860], [0.35, 560], [0.85, 0], [1.05, 0], [1.3, 150], [1.75, 620]] },
-    mobile: { box: [0, 262, 390], at: 1, z: 2.05, dx: [[0, 460], [0.35, 300], [0.85, 0], [1.05, 0], [1.3, 110], [1.75, 440]] },
-  },
-  {
     id: "parrots", ratio: 1, anchor: "top",
     desktop: { box: [1130, 110, 190], at: 2, z: 9, dx: [[0, -1500], [0.5, -900], [1, 20], [3, 0]], dy: [[0, 330], [1, 0]] },
   },
@@ -82,6 +76,13 @@ export const layers: Layer[] = [
     id: "lotus", ratio: 16 / 9, anchor: "bottom",
     desktop: { box: [-60, 265, 1560], z: 2 },
     mobile: { box: [-300, 286, 1000], z: 2 },
+  },
+  {
+    id: "krishna", ratio: 1, anchor: "center",
+    // Drawn in front of the trees and lotuses, so no leaf ever covers him. He waits
+    // outside the frame, comes in from the right, and the path runs past his side.
+    desktop: { box: [720, 215, 570], at: 1, z: 2.05, dx: [[0, 1420], [0.35, 760], [0.85, 0], [1.05, 0], [1.3, 150], [1.75, 620]] },
+    mobile: { box: [0, 262, 390], at: 1, z: 2.05, dx: [[0, 640], [0.35, 330], [0.85, 0], [1.05, 0], [1.3, 110], [1.75, 440]] },
   },
   {
     // The second bank of lotuses: the camera comes down to the water and crosses it.
@@ -170,4 +171,3 @@ export function copyAt(scene: number, p: number) {
   return { opacity: Number(clamp((0.42 - Math.abs(d)) / 0.2).toFixed(3)), shift: Number((-d * 70).toFixed(1)), near: Number((1 + d * 0.16).toFixed(4)) };
 }
 
-export const settled = (p: number) => settle(clamp(p));
