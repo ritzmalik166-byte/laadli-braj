@@ -249,7 +249,7 @@ li[data-on] > .bm-more { grid-template-rows: 1fr; opacity: 1; }
 .location-sky { transform: translateY(calc(var(--pan, 0) * -60px)); }
 .location-grove { transform: translateY(calc(var(--pan, 0) * 90px)) scale(calc(1 + var(--pan, 0) * -.04)); }
 .visit-bg { transform: translateY(calc(var(--pan, 0) * -28px)) scale(1.03); }
-@media (max-width: 767px) { .panels .panel-pic { --w: clamp(0, var(--p, 1) * 1.6 - var(--i) * .2, 1); } }
+@media (max-width: 767px) { .panels .panel-pic { --w: clamp(0, var(--p, 1) * 2 - var(--i) * .2, 1); } }
 
 .will-reveal { opacity: 0; translate: 0 28px; transition: opacity .9s, translate .9s cubic-bezier(.2,.7,.2,1); }
 .will-reveal.is-in { opacity: 1; translate: 0 0; }
@@ -307,7 +307,7 @@ li[data-on] > .bm-more { grid-template-rows: 1fr; opacity: 1; }
 }
 @media (max-width: 767px) {
   .container { padding-inline: 20px; }
-  .logo img { display: none; }
+  .logo { gap: 9px; font-size: 19px; line-height: 24px; } .logo img { display: block; width: 34px; height: 34px; }
   h1, h2 { font-size: 28px; line-height: 34px; }
   h3 { font-size: 22px; line-height: 28px; }
   body, p { font-size: 15px; line-height: 24px; }
