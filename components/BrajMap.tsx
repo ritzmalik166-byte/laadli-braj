@@ -104,7 +104,15 @@ export default function BrajMap() {
   const [at, setAt] = useState(0);
   const [open, setOpen] = useState<number | "home" | null>(null);
   const sheet = useRef<HTMLDivElement>(null);
-  const show = (i: number) => { setAt(i); setOpen(i); };
+  // The route is drawn first, slowly, from home to the place; only then does its map card open.
+  const [run, setRun] = useState(0);
+  const wait = useRef(0);
+  const show = (i: number) => {
+    clearTimeout(wait.current); setOpen(null); setAt(i); setRun((r) => r + 1);
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    wait.current = window.setTimeout(() => setOpen(i), still ? 0 : 2300);
+  };
+  useEffect(() => () => clearTimeout(wait.current), []);
   // Escape, or a click anywhere off the card, puts it away.
   useEffect(() => {
     if (open === null) return;
@@ -177,7 +185,7 @@ export default function BrajMap() {
               ))}
               {/* the bridge over the Yamuna */}
               <g transform="translate(536 388) rotate(-17)" stroke={INK} strokeWidth="1.5"><path d="M-32-9H32M-32 9H32" strokeWidth="4" stroke={STONE} /><path d="M-32-13H32M-32 13H32M-24-13v5M-8-13v5M8-13v5M24-13v5M-24 8v5M-8 8v5M8 8v5M24 8v5" fill="none" /></g>
-              <mask id="bm-reveal" maskUnits="userSpaceOnUse" x="0" y="-120" width="760" height="860"><path key={at} className="bm-lay" d={places[at].road} pathLength="1" fill="none" stroke="#fff" strokeWidth="24" /></mask>
+              <mask id="bm-reveal" maskUnits="userSpaceOnUse" x="0" y="-120" width="760" height="860"><path key={`${at}-${run}`} className="bm-lay" d={places[at].road} pathLength="1" fill="none" stroke="#fff" strokeWidth="24" /></mask>
               <g mask="url(#bm-reveal)" fill="none" strokeLinecap="round"><path d={places[at].road} stroke="#c9581a" strokeWidth="13" strokeDasharray="0 11.5" /><path d={places[at].road} stroke="#f39a25" strokeWidth="10" strokeDasharray="0 11.5" /><path d={places[at].road} stroke="#ffd467" strokeWidth="4" strokeDasharray="0 11.5" /></g>
               {[[190, 84, 0.9], [66, 196, 1], [56, 476, 1.05], [58, 566, 0.7], [292, 590, 0.9], [440, 455, 0.9], [510, 708, 0.8], [598, 196, 0.9], [612, 600, 0.9], [706, 470, 0.7], [704, 200, 0.7], [350, 432, 0.7], [232, 700, 0.9], [706, 650, 0.75], [160, 170, 0.65]].map(([x, y, s]) => <Tree key={`${x}-${y}`} x={x} y={y} s={s} />)}
               <g className="bm-type"><text x="332" y="-12" textAnchor="middle">Vrindavan</text><text x="446" y="536" textAnchor="middle">Mathura</text></g>

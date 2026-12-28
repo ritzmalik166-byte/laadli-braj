@@ -6,7 +6,7 @@ import { createLiving } from "@/lib/living";
 import { scrollToY } from "./Motion";
 import Words from "./Words";
 
-const chapters = ["The grove", "The flute", "The lotus water", "The homes"];
+const chapters = ["Before dawn", "Krishna's flute", "Lotus water", "The community"];
 export const MOBILE = "(max-width: 767px), (max-aspect-ratio: 4/5)";
 
 /*
@@ -19,6 +19,7 @@ export const MOBILE = "(max-width: 767px), (max-aspect-ratio: 4/5)";
 export default function Story() {
   const root = useRef<HTMLElement>(null);
   const [chapter, setChapter] = useState(0);
+  const [menu, setMenu] = useState(false);
 
   useEffect(() => {
     const el = root.current!;
@@ -213,25 +214,28 @@ export default function Story() {
         <canvas className="story-living" aria-hidden />
 
         <div className="story-copy story-copy--1" data-scene="0">
-          <h1><Words>{"A home in the\ngroves of Braj."}</Words></h1>
-          <p>Residential communities in Vrindavan by Laadli Group<span className="only-desktop">, planned around trees, water and quiet mornings</span>.</p>
+          <h1><Words>{"Years from now, which\nmornings will you remember?"}</Words></h1>
+          <p>Before dawn in the groves of Braj, at Laadli Group&rsquo;s communities in Vrindavan.</p>
         </div>
         <div className="story-copy story-copy--2 is-later" data-scene="1">
-          <h2><Words>{"Every morning in Braj\nbegins with a flute."}</Words></h2>
-          <p>The branches part and the riverbank wakes. Laadli Group has been building in the land of Shri Krishna since 2010.</p>
+          <h2><Words>{"Perhaps the one that made\nyou stop and listen."}</Words></h2>
+          <p>Krishna&rsquo;s flute, carried across the riverbank.</p>
         </div>
         <div className="story-copy story-copy--3 is-later" data-scene="2">
-          <h2><Words>{"Cross the lotus water\nand the grove opens out."}</Words></h2>
-          <p>Every community begins with what is already here: old trees, open sky and still water.</p>
+          <h2><Words>{"The one where you forgot\nall about time."}</Words></h2>
+          <p>Or the one you wished would last a little longer&hellip;</p>
         </div>
         <div className="story-copy story-copy--4 is-later" data-scene="3">
-          <h2><Words>Among the trees, a place to call home.</Words></h2>
-          <p>Ivory verandahs, shaded walks and a lotus pond at the heart of it all.</p>
+          <h2><Words>What if life gave you more mornings like these?</Words></h2>
+          <p><strong>LAADLI GROUP</strong> &middot; For the moments worth remembering.</p>
         </div>
 
-        <div className="story-actions">
-          <a className="btn btn--primary" href="/#plan">Explore the Master Plan</a>
-          <a className="btn btn--secondary" href="/#visit">Book a Site Visit</a>
+        <div className="story-actions" data-open={menu || undefined}>
+          <a className="btn btn--primary" href="/#plan" onClick={() => setMenu(false)}>Explore the Master Plan</a>
+          <a className="btn btn--secondary" href="/#visit" onClick={() => setMenu(false)}>Book a Site Visit</a>
+          <button type="button" className="story-fab" aria-expanded={menu} aria-label={menu ? "Close the menu" : "Open the explore menu"} onClick={() => setMenu((m) => !m)}>
+            <span className="story-fab-icon" aria-hidden /><span>{menu ? "Close" : "Explore"}</span>
+          </button>
         </div>
 
         <div className="story-rail" role="group" aria-label="Scenes">

@@ -1,6 +1,6 @@
 type Props = { name: string; alt: string; sizes?: string; className?: string };
 
-const widths: Record<string, number> = { govindvan: 1920, shyamavan: 1920, radhavan: 1536, map: 1536, night: 1536 };
+const widths: Record<string, number> = { govindvan: 405, shyamavan: 405, radhavan: 405, meditation: 464, goushala: 464, pool: 464, golf: 464, gym: 464, map: 1536, night: 1536 };
 
 /** A picture from /public/img with a smaller file for phones. */
 export default function Picture({ name, alt, sizes = "100vw", className }: Props) {

@@ -201,6 +201,28 @@ void main(){
   if (kind == 3) {
     c.rgb += (c.a-c.rgb)*vec3(1.,.8,.5)*glow*.2*exp(-far*2.6);
   }
+  if (kind == 4) {
+    // Prakat: he does not fade in like a picture, he appears. First a form of pure golden light,
+    // then his painted form fills in outward from the heart behind a burning edge, and a soft
+    // aura stays about him. Leaving, the same happens in reverse and he returns into the light.
+    float r = alpha, n = cloud(home*7. + vec2(0., -t*.35));
+    float d = length((home - vec2(.5,.44))*vec2(1.15,1.));
+    float front = r*1.55 - (d*1.15 + n*.3);
+    float solid = smoothstep(0., .16, front);
+    float burn = smoothstep(-.07, 0., front)*(1.-smoothstep(0., .13, front));
+    float form = smoothstep(-.5, -.02, front)*(1.-solid);
+    vec3 gold = vec3(1.,.82,.48), white = vec3(1.,.96,.86);
+    float pulse = .85 + .15*sin(t*1.6);
+    vec3 col = c.rgb*solid + c.a*(gold*form*.85*pulse + mix(gold, white, .6)*burn*2.2);
+    float a = c.a*clamp(solid + form*.8 + burn, 0., 1.);
+    // aura: a blurred silhouette of him, brightest while he is appearing, then a quiet glow
+    float halo = textureLod(art, tx, bias + 5.5).a;
+    float aura = halo*(1.-c.a)*smoothstep(0., .3, r)*(.22 + .55*(1.-smoothstep(.6, 1., r)))*(.8+.2*sin(t*1.1));
+    // sparks of light rising off him as he takes form
+    float spark = smoothstep(.86, .97, noise(vec2(home.x*90., home.y*60. + t*2.4)))*halo*(1.-smoothstep(.7, 1., r))*smoothstep(0., .25, r);
+    col += gold*aura + white*spark*.9; a = max(a, max(aura, spark*.9));
+    o = vec4(col, a); return;
+  }
   o = c*alpha;
 }`;
 

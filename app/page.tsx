@@ -37,7 +37,7 @@ export default function Home() {
           <div className="cards">
             {projects.map((p) => (
               <article className="card" key={p.name} data-scrub>
-                <div className="arch card-pic"><Picture name={p.image} alt={p.alt} sizes="(max-width: 767px) 300vw, 1230px" /></div>
+                <div className="arch card-pic"><Picture name={p.image} alt={p.alt} sizes="(max-width: 767px) 100vw, 405px" /></div>
                 <div>
                   <h3>{p.name}</h3>
                   <p className="card-type">{p.type}</p>

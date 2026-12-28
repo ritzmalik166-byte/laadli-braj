@@ -7,7 +7,7 @@ const src = (n) => `assets-src/${n}.png`;
 // Hero layers. Transparent cut-outs keep a clean alpha edge.
 const layers = ["sky", "community", "grove", "krishna", "parrots", "tree-left", "tree-right", "lotus"];
 // Section pictures, plus a smaller size for phones.
-const pictures = ["govindvan", "shyamavan", "radhavan", "map", "meditation", "goushala", "pool", "golf", "gym", "centre", "night"];
+const pictures = ["govindvan", "shyamavan", "radhavan", "map", "meditation", "goushala", "pool", "golf", "gym", "centre", "night", "krishna-arch"];
 
 await Promise.all([
   ...layers.map((n) => sharp(src(n)).webp({ quality: 84, alphaQuality: 95 }).toFile(`public/art/${n}.webp`)),
