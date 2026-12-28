@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="640" height="640" viewBox="0 0 640 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle id="Sun glow" cx="320" cy="320" r="320" fill="url(#paint0_radial_0_25)"/>
+<defs>
+<radialGradient id="paint0_radial_0_25" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(320 320) scale(320)">
+<stop stop-color="#F5CC85" stop-opacity="0.75"/>
+<stop offset="0.55" stop-color="#F7DBA8" stop-opacity="0.3"/>
+<stop offset="1" stop-color="#F7EDD9" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

@@ -26,7 +26,10 @@
 .story-copy--1 { top: calc(84px + 130 * var(--u)); width: max(480px, 560 * var(--u)); }
 .story-copy--1 h1 { font-size: max(42px, 64 * var(--u)); line-height: 1.0625; letter-spacing: -.01em; }
 .story-copy--1 p { width: max(450px, 500 * var(--u)); }
-.story-copy--2 { top: calc(84px + 86 * var(--u)); left: calc(50% - 540 * var(--u)); right: auto; width: max(340px, 450 * var(--u)); text-align: left; }
+/* In line with the logo above it; two lines of heading, two of text. */
+.story-copy--2 { top: calc(84px + 86 * var(--u)); left: 48px; right: auto; margin-inline: 0; width: max(490px, 550 * var(--u)); text-align: left; }
+.story-copy--2 h2 { white-space: nowrap; }
+.story-copy--2 p { text-wrap: balance; }
 .story-copy--3 { top: calc(84px + 52 * var(--u)); width: max(500px, 620 * var(--u)); }
 .story-copy--3 p { max-width: max(450px, 500 * var(--u)); }
 .story-copy--4 { top: calc(84px + 22 * var(--u)); width: min(92vw, max(640px, 800 * var(--u))); }
@@ -86,54 +89,65 @@ html:not(.is-ready) .story-actions { bottom: auto; top: calc(84px + 374 * var(--
 @media (prefers-reduced-motion: reduce) { .story { height: 200vh; } }
 
 /*
-  The opening curtain (components/Loader.tsx). --b runs 0 to 1 as the grove loads.
-  It shows only when the script in the page asks for it, and leaves by itself
-  after a while if that script never finishes.
+  The opening (components/Loader.tsx), after the Figma preloader: from bud to
+  full bloom in one unbroken movement (data-bloom), then .is-opening. --d is
+  one design pixel of the lotus. It shows only when the script in the page asks
+  for it, and leaves by itself if that script never finishes.
 */
-.loader { --b: 0; --lift: 0; display: none; position: fixed; z-index: 50; inset: 0; overflow: hidden; background: var(--ivory); color: var(--navy); touch-action: none; animation: loader-leave .8s 15s forwards; }
-.is-loading .loader { display: grid; place-items: center; }
-/* The ghats at dawn, the first scene's own sky, drawing slowly nearer as the mist clears. */
-.loader-scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; opacity: 0; transform: translate3d(0, calc(3vh - var(--b) * 3vh - var(--lift) * 6vh), 0) scale(calc(1.12 - var(--b) * .08)); transition: opacity 1.6s ease-out; will-change: transform; }
-.loader-scene.is-in { opacity: 1; }
-/* River mist: a still layer that thins with the loading, and two slow banks that drift across. */
-.loader-mist { position: absolute; inset: 0; background: var(--ivory); opacity: calc(.9 - var(--b) * .52); will-change: opacity; }
-.loader-mist i { position: absolute; left: -40%; width: 180%; height: 46%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 251 242 / .95), rgb(255 251 242 / 0)); will-change: transform; animation: loader-drift 26s ease-in-out infinite alternate; }
-.loader-mist i:first-child { top: 46%; }
-.loader-mist i:last-child { top: 8%; height: 34%; opacity: .7; animation-duration: 34s; animation-direction: alternate-reverse; }
-/* Warm paper at the edges, the morning sun's warmth to one side, and a fine grain over it all. */
-.loader-veil { position: absolute; inset: 0; pointer-events: none; overflow: hidden;
-  background:
-    radial-gradient(48vmax 38vmax at 70% 30%, rgb(255 214 150 / calc(.12 + var(--b) * .16)), transparent 70%),
-    radial-gradient(130vmax 95vmax at 50% 50%, transparent 45%, rgb(232 220 196 / .7) 100%); }
-.loader-veil::after { content: ""; position: absolute; inset: -80px; opacity: .55; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .15 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 180px; animation: loader-grain .8s steps(4) infinite; will-change: transform; }
-.loader-middle { position: relative; display: flex; flex-direction: column; align-items: center; width: min(86vw, 520px); text-align: center; transform: translate3d(0, calc(var(--lift) * -10vh), 0); transition: opacity .9s ease-in; }
-.loader-eyebrow { font: 600 11px/16px var(--body); letter-spacing: .34em; text-transform: uppercase; color: var(--gold-deep); opacity: 0; animation: loader-in 1.6s 1.9s ease-out forwards; }
-.loader-eyebrow span { margin-inline: .5em; }
-.loader-name { margin-top: 14px; font: 500 clamp(44px, 11vw, 76px)/1 var(--display); letter-spacing: .015em; white-space: nowrap; color: var(--navy); text-shadow: 0 0 28px rgb(255 251 242 / .9), 0 0 8px rgb(255 251 242 / .8); }
-.loader-name span { display: inline-block; opacity: 0; filter: blur(6px); transform: translateY(.18em); animation: loader-letter 1.4s calc(.35s + var(--i) * .11s) cubic-bezier(.2, .6, .2, 1) forwards; }
-.loader-rule { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 30px; font: 600 12px/16px var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--slate); opacity: 0; animation: loader-in 1.4s 1.2s ease-out forwards; }
-.loader-hour { min-width: 9.5em; text-align: left; transition: opacity .45s, filter .45s; }
-.loader-hour.is-changing { opacity: 0; filter: blur(3px); }
-.loader-rule i { position: relative; flex: 1; height: 1px; background: rgb(23 43 58 / .16); }
-.loader-rule i::after { content: ""; position: absolute; inset: 0; background: var(--gold-deep); transform: scaleX(var(--b)); transform-origin: 0 50%; }
-.loader-count { min-width: 3ch; font-variant-numeric: tabular-nums; letter-spacing: .08em; color: var(--gold-deep); }
-.loader.is-open .loader-middle { opacity: 0; }
-/* The grove draws near as the curtain lifts. */
-.is-loading .story-art, .is-loading .story-living { scale: 1.16; transform-origin: 54% 47%; }
-.is-opening .story-art, .is-opening .story-living { scale: 1; transition: scale 2.6s cubic-bezier(.2, .7, .2, 1); }
-@keyframes loader-letter { to { opacity: 1; filter: blur(0); transform: none; } }
-@keyframes loader-in { to { opacity: 1; } }
-@keyframes loader-drift { from { transform: translate3d(-8%, 0, 0); } to { transform: translate3d(8%, -3%, 0); } }
-@keyframes loader-grain { 0% { transform: translate3d(0, 0, 0); } 25% { transform: translate3d(-40px, 30px, 0); } 50% { transform: translate3d(60px, -20px, 0); } 75% { transform: translate3d(-20px, -50px, 0); } }
+.loader { --flow: cubic-bezier(.42, 0, .2, 1); --d: clamp(.75px, min(100vw / 1440, 100vh / 900), 1.35px); display: none; position: fixed; z-index: 50; inset: 0; overflow: hidden; touch-action: none; animation: loader-leave .8s 15s forwards; }
+.is-loading .loader { display: block; }
+.loader-lotus { position: absolute; left: calc(50% - 360 * var(--d)); top: calc(50% - 280 * var(--d)); width: calc(720 * var(--d)); height: calc(560 * var(--d)); }
+.loader-lotus > * { position: absolute; max-width: none; }
+.loader-glow { left: calc(40 * var(--d)); top: calc(-150 * var(--d)); width: calc(640 * var(--d)); height: calc(640 * var(--d)); transform: scale(.281); opacity: 0; transition: transform 2.2s var(--flow), opacity 1.4s ease-out; }
+.loader-ripple { left: calc((360 - var(--w) / 2) * var(--d)); top: calc((268 - var(--h) / 2) * var(--d)); width: calc(var(--w) * var(--d)); height: calc(var(--h) * var(--d)); transform: scale(.12); opacity: 0; transition: transform 2.2s cubic-bezier(.2, .5, .2, 1) .15s, opacity .9s ease-out .15s; }
+.loader-ripple--1 { --w: 230; --h: 29.9; } .loader-ripple--2 { --w: 350; --h: 45.5; } .loader-ripple--3 { --w: 480; --h: 62.4; }
+.loader-ripple--2 { transition-delay: .28s; } .loader-ripple--3 { transition-delay: .41s; }
+/* The drawings carry half a pixel of outline outside the petal's own size. */
+.loader-petal { left: calc((360 - var(--w) / 2 - .5) * var(--d)); top: calc((264 - var(--h) - .7) * var(--d)); width: calc((var(--w) + 1) * var(--d)); height: calc((var(--h) + 1.3) * var(--d)); transform-origin: 50% calc(100% - .6 * var(--d)); transform: rotate(var(--a1)); will-change: transform; transition: transform 1.8s var(--flow); }
+/* Petal by petal: the outer ones lead, the inner ones follow. */
+.loader-petal:nth-of-type(n+7) { transition-delay: .06s; } .loader-petal:nth-of-type(n+9) { transition-delay: .12s; } .loader-petal:nth-of-type(n+11) { transition-delay: .18s; } .loader-petal:nth-of-type(n+13) { transition-delay: .24s; }
+.loader-logo { left: calc(245 * var(--d)); top: calc(330 * var(--d)); width: calc(230 * var(--d)); height: auto; transform: translateY(calc(18 * var(--d))); opacity: 0; will-change: transform, opacity; transition: transform 1.1s cubic-bezier(.2, .6, .2, 1) .75s, opacity .8s ease-out .75s; }
+.loader-line { left: calc(260 * var(--d)); top: calc(494 * var(--d)); width: calc(200 * var(--d)); height: 2px; border-radius: 1px; background: rgb(138 100 40 / .25); }
+.loader-line i { position: absolute; inset: 0; border-radius: 1px; background: var(--gold-deep); transform: scaleX(.03); transform-origin: 0 50%; transition: transform 1.7s cubic-bezier(.45, 0, .3, 1); }
+[data-bloom] .loader-petal { transform: rotate(var(--a3)); }
+[data-bloom] :is(.loader-glow, .loader-ripple, .loader-logo) { transform: none; opacity: 1; }
+[data-bloom] .loader-line i { transform: none; }
+.loader-lotus { transition: opacity .7s ease-in-out; will-change: opacity; }
+.is-opening .loader-lotus { opacity: 0; }
+
+/* The grove's own pictures slide in from outside the frame; the living scene takes over once they rest. */
+.story { --k: 1; }
+.story-living { transition: opacity .4s; }
+.is-living .story-art, .is-living .story-art .layer { transition: visibility 0s .4s; }
+.is-loading .story-living { opacity: 0 !important; }
+.is-loading .is-living .story-art [data-layer="parrots"], .is-loading .story-art [data-layer="parrots"] { opacity: 0 !important; }
+.is-loading .is-living .story-art, .is-loading .is-living .story-art .layer { visibility: visible !important; }
+/* First they drift in to the edges of the frame; .is-opening carries them on to their places. */
+.is-loading .story-art .layer { transition: translate 2.6s cubic-bezier(.25, .5, .3, 1) .1s; will-change: translate, transform; }
+.is-loading :is([data-layer="sky"], [data-layer="grove"]) img { opacity: 0; transition: opacity 1.9s ease-in-out; will-change: opacity; }
+.is-loading [data-layer="tree-left"] { translate: calc(-640 * var(--k) * var(--s)) 0; }
+.is-loading [data-layer="tree-right"] { translate: calc(640 * var(--k) * var(--s)) 0; }
+.is-loading [data-layer="lotus"] { translate: 0 calc(640 * var(--k) * var(--s)); }
+.is-loading [data-layer="grove"] { translate: 0 calc(160 * var(--k) * var(--s)); }
+[data-bloom] [data-layer="sky"] img { opacity: .39; }
+[data-bloom] [data-layer="tree-left"] { translate: calc(-270 * var(--k) * var(--s)) 0; }
+[data-bloom] [data-layer="tree-right"] { translate: calc(270 * var(--k) * var(--s)) 0; }
+[data-bloom] [data-layer="lotus"] { translate: 0 calc(245 * var(--k) * var(--s)); }
+.is-opening .story-art .layer.layer { translate: 0 0; transition: translate 1.4s cubic-bezier(.35, .1, .15, 1); }
+.is-opening .story-art .layer.layer img { opacity: 1; transition: opacity 1.2s ease-in-out; }
+/* The menu comes down and the words arrive as the last layers settle. */
+.is-loading .header { translate: 0 -100%; }
+.is-opening .header { translate: 0 0; transition: translate 1.3s cubic-bezier(.35, .1, .15, 1); }
+.is-loading :is(.story-copy, .story-actions, .story-hint, .story-rail) { filter: opacity(0); }
+.is-loading :is(.story-copy, .story-actions) { translate: 0 24px; }
+.is-opening :is(.story-copy, .story-actions, .story-hint, .story-rail) { filter: opacity(1); transition: filter .9s .4s ease-out, translate 1.4s cubic-bezier(.35, .1, .15, 1); }
+.is-opening :is(.story-copy, .story-actions) { translate: 0 0; }
 @keyframes loader-leave { to { opacity: 0; visibility: hidden; } }
-@media (max-width: 767px) { .loader-scene { object-position: 73% 50%; } }
-@media (max-width: 480px) { .loader-rule { gap: 10px; font-size: 11px; } .loader-hour { min-width: 8.6em; } .loader-eyebrow { letter-spacing: .26em; } }
+@media (max-width: 767px), (max-aspect-ratio: 4/5) { .story { --k: .6; } .loader { --d: .7px; } .is-loading [data-layer="sky"] img { -webkit-mask-image: linear-gradient(#000 74%, transparent 97%); mask-image: linear-gradient(#000 74%, transparent 97%); } }
 @media (prefers-reduced-motion: reduce) {
-  .loader-veil::after, .loader-mist i { animation: none; }
-  .loader-name span, .loader-eyebrow, .loader-rule { animation: none; opacity: 1; filter: none; transform: none; }
-  .loader-scene { transform: none; }
-  .is-loading .story-art, .is-loading .story-living { scale: 1; transition: none; }
+  .is-loading .story-art .layer { translate: none !important; }
+  .is-loading .header, .is-loading :is(.story-copy, .story-actions) { translate: none; }
+  .is-loading .loader-lotus *, .is-loading .story-art img { transition: none !important; }
+  .is-loading .loader-petal { transform: rotate(var(--a3)); }
+  .is-loading :is(.loader-glow, .loader-ripple, .loader-logo) { transform: none; opacity: 1; }
 }
-/* Words arrive once the curtain has lifted. */
-.story-copy, .story-actions, .story-hint { transition: filter .9s; }
-.is-loading .story-copy, .is-loading .story-actions, .is-loading .story-hint { filter: opacity(0); }

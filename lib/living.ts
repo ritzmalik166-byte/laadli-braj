@@ -239,12 +239,15 @@ export function createLiving(canvas: HTMLCanvasElement, onReady: () => void, onL
 
   const textures = new Map<string, Tex>(), asked = new Set<string>();
   let dead = false;
+  // one picture reaches the graphics card at a time, so the page never skips a beat
+  let turn: Promise<unknown> = Promise.resolve();
   const load = (name: string) => {
     if (asked.has(name)) return;
     asked.add(name);
     const img = new Image();
     img.src = `/art/${name}.webp`;
-    img.decode().then(() => {
+    const decoded = img.decode();
+    turn = Promise.allSettled([decoded, turn]).then(() => new Promise((r) => setTimeout(r, 60))).then(() => decoded).then(() => {
       if (dead || gl.isContextLost()) return;
       const tex = gl.createTexture()!;
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);

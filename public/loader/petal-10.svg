@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="86.4427" height="143.227" viewBox="0 0 86.4427 143.227" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Petal 10">
+<path d="M43.2213 142.659C-14.3787 111.419 -13.0987 48.9386 43.2213 0.658572C99.5414 48.9386 100.821 111.419 43.2213 142.659Z" fill="url(#paint0_linear_0_23)"/>
+<path d="M43.2213 142.659C-14.3787 111.419 -13.0987 48.9386 43.2213 0.658572C99.5413 48.9386 100.821 111.419 43.2213 142.659Z" stroke="#C5A46D"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_23" x1="43.2213" y1="0.658572" x2="43.2213" y2="142.659" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E38094"/>
+<stop offset="1" stop-color="#FCEDE6"/>
+</linearGradient>
+</defs>
+</svg>

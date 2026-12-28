@@ -2,97 +2,73 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
-const NAME = "Laadli Group";
-const LONGEST = 10000; // a slow connection still gets in; the pictures finish arriving behind it
-const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+const SHORTEST = 1750, LONGEST = 3000; // the grove opens in between, once its pictures are decoded
+
+/** Every petal turns about the lotus's base: [width, height, then its angle as a bud, opening, in bloom]. */
+const PETALS = [
+  [88.113, 176, -4.68, -42.9, -78], [88.113, 176, 4.68, 42.9, 78],
+  [96.123, 186, -3.12, -28.6, -52], [96.123, 186, 3.12, 28.6, 52],
+  [101.463, 194, -1.56, -14.3, -26], [101.463, 194, 1.56, 14.3, 26],
+  [80.103, 128, -3.72, -34.1, -62], [80.103, 128, 3.72, 34.1, 62],
+  [85.443, 142, -2.04, -18.7, -34], [85.443, 142, 2.04, 18.7, 34],
+  [93.453, 156, 0, 0, 0],
+] as const;
 
 /*
-  The opening curtain: first light over the Yamuna. Braj wakes before dawn,
-  so the page opens on the hour before the first scene: river mist, and the
-  ghats coming through it as the grove's pictures really load (Story reports
-  them through "story:progress"). The name sets letter by letter, the hour
-  turns from before dawn to first light, and a counter keeps honest time.
-  Then the mist lifts away upwards into the morning of the first scene.
-  Without a script it never shows; see .loader in story.css.
+  The opening, after the Figma preloader (217:624 onwards): a lotus bud opens
+  petal by petal while rings spread on the water, the logo fades in under it,
+  and the grove's own layers slide into place around it, so there is no cut
+  between this and the first scene. The steps are written on <html> as
+  data-bloom and then .is-opening; see "The opening" in story.css. The browser
+  animates it on its own, and Story starts its heavy work only at "loader:done".
 */
-const HOURS = [[0, "Before dawn"], [0.4, "First light"], [0.86, "Radhe Radhe"]] as const;
 export default function Loader() {
   const root = useRef<HTMLDivElement>(null);
   const [done, setDone] = useState(false);
 
   useEffect(() => {
     const el = root.current!, html = document.documentElement;
-    const count = el.querySelector<HTMLElement>(".loader-count")!;
-    const hour = el.querySelector<HTMLElement>(".loader-hour")!;
-    const scene = el.querySelector<HTMLImageElement>(".loader-scene")!;
-    if (scene.complete && scene.naturalWidth) scene.classList.add("is-in");
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const finish = () => { html.classList.remove("is-loading", "is-opening"); setDone(true); };
+    const finish = () => { html.classList.remove("is-loading", "is-opening"); delete html.dataset.bloom; setDone(true); dispatchEvent(new Event("loader:done")); };
     // Someone arriving at a section, or part-way down, goes straight there.
     if (location.hash || scrollY > innerHeight / 2) { finish(); return; }
 
-    let seen = false;
-    try { seen = !!sessionStorage.getItem("grove"); sessionStorage.setItem("grove", "1"); } catch { /* private mode */ }
-    // The first visit is given time to breathe; a return visit is quicker.
-    const shortest = still ? 0 : seen ? 2800 : 5800;
-    let loaded = 0, b = 0, raf = 0, start = 0, last = 0, full = 0, opened = 0, shown = -1, said = 0;
-    const onProgress = (e: Event) => { loaded = Math.max(loaded, (e as CustomEvent<number>).detail); };
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let timer = 0, raf = 0, dead = false;
+    const after = (ms: number, next: () => void) => { timer = window.setTimeout(next, ms); };
     const hold = (e: Event) => { e.preventDefault(); e.stopPropagation(); };
-    addEventListener("story:progress", onProgress);
     el.addEventListener("wheel", hold, { passive: false });
     el.addEventListener("touchmove", hold, { passive: false });
 
-    const tick = (now: number) => {
-      start ||= now;
-      const dt = Math.min(50, now - (last || now)), age = now - start;
-      last = now;
-      if (!opened) {
-        const goal = age > LONGEST ? 1 : Math.min(loaded, shortest ? age / shortest : 1);
-        b += (goal - b) * (1 - Math.exp(-dt / 420));
-        if (goal === 1 && b > 0.995) b = 1;
-        el.style.setProperty("--b", b.toFixed(4));
-        const n = Math.round(b * 100);
-        if (n !== shown) { shown = n; count.textContent = String(n).padStart(3, "0"); }
-        // The hour changes with a soft cross-fade.
-        const h = HOURS.findLastIndex(([at]) => b >= at);
-        if (h !== said) { said = h; hour.classList.add("is-changing"); setTimeout(() => { hour.textContent = HOURS[h][1]; hour.classList.remove("is-changing"); }, 450); }
-        // Rest a moment on a full count before the curtain moves.
-        if (b === 1) { full ||= now; if (now - full > (still ? 0 : 650)) { opened = now; html.classList.add("is-opening"); el.classList.add("is-open"); } }
-      } else {
-        const t = Math.min(1, Math.max(0, (now - opened - (still ? 0 : 450)) / (still ? 400 : 1900)));
-        if (still) el.style.opacity = String(1 - t);
-        else {
-          // A soft edge rises from the bottom of the screen to the top.
-          const e = ease(t), edge = 130 - e * 130;
-          el.style.setProperty("--lift", e.toFixed(4));
-          el.style.maskImage = el.style.webkitMaskImage = `linear-gradient(#000 ${(edge - 30).toFixed(2)}%, transparent ${edge.toFixed(2)}%)`;
-        }
-        if (t === 1) return finish();
-      }
-      raf = requestAnimationFrame(tick);
+    const open = () => { html.classList.add("is-opening"); after(still ? 400 : 1450, finish); };
+    const bloom = () => {
+      html.dataset.bloom = "";
+      const from = performance.now();
+      const pictures = [...document.querySelectorAll<HTMLImageElement>(".story-art img:not([loading=lazy])")].map((i) => i.decode().catch(() => {}));
+      Promise.race([Promise.all(pictures), new Promise((r) => setTimeout(r, LONGEST))]).then(() => {
+        if (!dead) after(Math.max(0, (still ? 900 : SHORTEST) - (performance.now() - from)), open);
+      });
     };
-    raf = requestAnimationFrame(tick);
-    return () => { cancelAnimationFrame(raf); removeEventListener("story:progress", onProgress); el.removeEventListener("wheel", hold); el.removeEventListener("touchmove", hold); };
+    // Two frames for the page to settle, so the first movement is not cut short.
+    raf = requestAnimationFrame(() => { raf = requestAnimationFrame(bloom); });
+
+    return () => { dead = true; cancelAnimationFrame(raf); clearTimeout(timer); el.removeEventListener("wheel", hold); el.removeEventListener("touchmove", hold); };
   }, []);
 
   if (done) return null;
   return (
     <>
-      {/* Runs before the first paint, so the curtain is only there when it is needed. */}
+      {/* Runs before the first paint, so the opening is only there when it is needed. */}
       <script dangerouslySetInnerHTML={{ __html: 'if(!location.hash)document.documentElement.classList.add("is-loading")' }} />
       <div className="loader" ref={root} role="status">
         <span className="sr-only">Loading the Laadli Group website</span>
-        <img className="loader-scene" src="/art/sky.webp" alt="" fetchPriority="high" decoding="async" onLoad={(e) => e.currentTarget.classList.add("is-in")} />
-        <div className="loader-mist" aria-hidden><i /><i /></div>
-        <div className="loader-veil" aria-hidden />
-        <div className="loader-middle" aria-hidden>
-          <p className="loader-eyebrow">Vrindavan <span>·</span> since 2010</p>
-          <p className="loader-name">{[...NAME].map((c, i) => <span key={i} style={{ "--i": i } as CSSProperties}>{c === " " ? "\u00a0" : c}</span>)}</p>
-          <div className="loader-rule">
-            <span className="loader-hour">{HOURS[0][1]}</span>
-            <i />
-            <span className="loader-count">000</span>
-          </div>
+        <div className="loader-lotus" aria-hidden>
+          <img className="loader-glow" src="/loader/glow.svg" alt="" />
+          {[1, 2, 3].map((n) => <img key={n} className={`loader-ripple loader-ripple--${n}`} src={`/loader/ripple-${n}.svg`} alt="" />)}
+          {PETALS.map(([w, h, a, b, c], i) => (
+            <img key={i} className="loader-petal" src={`/loader/petal-${i + 1}.svg`} alt="" style={{ "--w": w, "--h": h, "--a1": `${a}deg`, "--a2": `${b}deg`, "--a3": `${c}deg` } as CSSProperties} />
+          ))}
+          <img className="loader-logo" src="/loader/logo.webp" width={690} height={353} alt="" />
+          <div className="loader-line"><i /></div>
         </div>
       </div>
     </>

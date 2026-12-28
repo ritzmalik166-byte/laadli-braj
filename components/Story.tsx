@@ -32,12 +32,9 @@ export default function Story() {
 
     const canvas = el.querySelector("canvas")!;
     const ids = (m: Mode) => layers.filter((l) => l[m]).map((l) => l.id);
-    // Tells the opening curtain (Loader) how much of the grove has arrived.
-    const report = (n: number) => dispatchEvent(new CustomEvent("story:progress", { detail: n }));
     const wakeUp = () => {
       const need = ids(mode());
       stage.classList.toggle("is-living", !!living?.has(need));
-      if (living) report(need.filter((id) => living.has([id])).length / need.length);
     };
     const living = reduce.matches ? null : createLiving(canvas, () => wakeUp(), () => stage.classList.remove("is-living"));
 
@@ -159,16 +156,14 @@ export default function Story() {
     const ready = new MutationObserver(() => { draw(); wake(); });
     ready.observe(stage, { attributes: true, attributeFilter: ["class"] });
     const snap = () => { p = target(); said = scene = Math.round(p); draw(); };
+    // Preparing the living scene is heavy, so it waits until the opening (Loader) has played.
+    const rouse = () => { if (document.documentElement.classList.contains("is-loading")) return; living?.need(ids(mode())); wakeUp(); };
     const reset = () => {
-      living?.need(ids(mode())); wakeUp();
+      rouse();
       layers.forEach((l, i) => arts[i].el.removeAttribute("style"));
       arts.forEach((a) => Object.entries(vars(a)).forEach(([k, v]) => a.el.style.setProperty(k, String(v))));
       measure(); snap();
     };
-
-    // Without the living scene, the ordinary pictures are what we wait for.
-    const pictures = () => report(1);
-    if (!living) { if (document.readyState === "complete") pictures(); else addEventListener("load", pictures); }
 
     // On phones the address bar comes and goes while scrolling; that small
     // change of height is not a new layout, so the scene is left alone.
@@ -181,7 +176,8 @@ export default function Story() {
 
     document.documentElement.classList.add("is-ready");
     measure(); snap();
-    living?.need(ids(mode()));
+    rouse();
+    addEventListener("loader:done", rouse);
     document.fonts?.ready.then(() => { measure(); draw(); });
     addEventListener("scroll", wake, { passive: true });
     addEventListener("resize", onResize);
@@ -190,7 +186,7 @@ export default function Story() {
     return () => {
       cancelAnimationFrame(raf); io.disconnect(); ready.disconnect(); living?.destroy();
       stage.removeEventListener("pointermove", onLook);
-      removeEventListener("load", pictures);
+      removeEventListener("loader:done", rouse);
       removeEventListener("scroll", wake);
       removeEventListener("resize", onResize);
       removeEventListener("story:snap", snap);
@@ -221,7 +217,7 @@ export default function Story() {
           <p>Residential communities in Vrindavan by Laadli Group<span className="only-desktop">, planned around trees, water and quiet mornings</span>.</p>
         </div>
         <div className="story-copy story-copy--2 is-later" data-scene="1">
-          <h2><Words>Every morning in Braj begins with a flute.</Words></h2>
+          <h2><Words>{"Every morning in Braj\nbegins with a flute."}</Words></h2>
           <p>The branches part and the riverbank wakes. Laadli Group has been building in the land of Shri Krishna since 2010.</p>
         </div>
         <div className="story-copy story-copy--3 is-later" data-scene="2">
