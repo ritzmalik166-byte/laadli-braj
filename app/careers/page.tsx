@@ -51,7 +51,7 @@ export default function Careers() {
           <div className="pp-head"><p className="card-type">Opportunities</p><h2>Current Openings</h2><p className="pp-intro">No roles are open right now. You can still send us your resume and we’ll reach out when a suitable role opens.</p></div>
         </section>
 
-        <section className="pp-sec pp-cta">
+        <section className="pp-sec pp-cta" data-scrub>
           <h2>Don’t see the right role?</h2><p>Share your resume anyway — we’re happy to keep your details on file for future opportunities.</p>
           <div className="pp-actions"><a className="btn btn--primary" href="mailto:hr@laadligroup.com?subject=Resume">Submit your resume</a></div>
         </section>

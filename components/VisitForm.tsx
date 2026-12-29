@@ -70,7 +70,7 @@ export default function VisitForm() {
 
   if (status === "sent") {
     return (
-      <div className="visit-card visit-done" role="status">
+      <div className="visit-card visit-done" role="status" data-scrub>
         <span><Check size={28} /></span>
         <h3>Thank you</h3>
         <p>We have your request for {community}. Our team will call you to plan the visit.</p>
@@ -87,7 +87,7 @@ export default function VisitForm() {
   );
 
   return (
-    <form className="visit-card" onSubmit={submit} noValidate>
+    <form className="visit-card" onSubmit={submit} noValidate data-scrub>
       <h3>Book a Site Visit</h3>
       {request && <p className="visit-tag">Also asking for: {request.toLowerCase()} <button type="button" onClick={() => setRequest("")}>Remove</button></p>}
       <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="sr-only" aria-hidden />

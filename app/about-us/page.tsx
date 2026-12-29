@@ -89,7 +89,7 @@ export default function About() {
           <div className="pp-cards">{trust.map(([t, d], i) => <article key={t} className="pp-card"><p className="card-type">0{i + 1}</p><h3>{t}</h3><p>{d}</p></article>)}</div>
         </section>
 
-        <section className="pp-sec pp-cta">
+        <section className="pp-sec pp-cta" data-scrub>
           <h2>Explore Laadli’s Residential Developments</h2><p>Reach out to our team to learn more about our projects.</p>
           <div className="pp-actions"><a className="btn btn--primary" href="/contact/">Contact us</a><a className="btn btn--secondary" href={site.phone.href}>Call {site.phone.display}</a></div>
         </section>

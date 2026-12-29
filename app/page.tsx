@@ -68,14 +68,14 @@ export default function Home() {
         <BrajMap />
       </section>
 
-      <section className="visit" id="visit" data-pan>
+      <section className="visit" id="visit" data-pan data-fill>
         <Picture className="visit-bg" name="night" alt="" />
         <div className="container visit-row">
-          <div className="visit-text">
+          <div className="visit-text" data-drift>
             <h2 data-scrub><Words>See the Land. Picture What Comes Next.</Words></h2>
             <p>Explore the project site, understand the planned development and let our team guide you through the available options.</p>
-            <a className="visit-phone" href={site.phone.href}>{site.phone.display}</a>
-            <a className="visit-email" href={`mailto:${site.email}`}>{site.email}</a>
+            <a className="visit-phone" href={site.phone.href} data-reveal>{site.phone.display}</a>
+            <a className="visit-email" href={`mailto:${site.email}`} data-reveal>{site.email}</a>
           </div>
           <VisitForm />
         </div>

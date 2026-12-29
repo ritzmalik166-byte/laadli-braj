@@ -21,7 +21,7 @@ export default function Contact() {
           </div>
         </section>
 
-        <section className="pp-sec pp-cta">
+        <section className="pp-sec pp-cta" data-scrub>
           <p className="card-type">Connect With Us</p><h2>Schedule a Private Viewing</h2>
           <p>Whether you’re looking for a residential plot to build your dream home, an investment opportunity, or simply want to explore our plotted developments in Vrindavan and Khatu Shyam Ji — share your details and our team will get back to you.</p>
           <ul className="pp-chips pp-chips--center"><li>Response within 24 hours</li><li>Dedicated Relationship Manager</li><li>Personalised property tours</li></ul>

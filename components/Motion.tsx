@@ -77,31 +77,59 @@ export default function Motion() {
     if (!reduce) document.querySelectorAll("[data-reveal]").forEach((el) => { el.classList.add("will-reveal"); io.observe(el); });
 
     // Scroll-linked movement. --p runs 0 to 1 as an element rises into view,
-    // --pan runs -1 to 1 as a section crosses the screen; the CSS does the rest.
+    // --pan runs -1 to 1 as a section crosses the screen, --f 0 to 1 as the footer rises; the CSS does the rest.
     // Without a script both are unset and everything sits in its final place.
     // Values go only to the elements that move, and only when they change, so a
     // scrolling frame never restyles a whole section.
-    type Linked = { to: HTMLElement[]; top: number; h: number; pan: boolean; last: string };
-    let linked: Linked[] = [], ask = 0;
+    type Linked = { to: HTMLElement[]; top: number; h: number; pan: boolean; end?: boolean; prop?: string; last: string; soft?: number; aim?: number; now?: number };
+    let linked: Linked[] = [], ask = 0, glideRaf = 0, glideAt = 0;
+    const write = (it: Linked, v: string) => { if (v !== it.last) { it.last = v; for (const el of it.to) el.style.setProperty(it.prop ?? (it.end ? "--f" : it.pan ? "--pan" : "--p"), v); } };
+    // The parts near the end of the page glide after the scroll instead of following it exactly,
+    // so even a quick flick fills them in slowly. soft is how quickly they catch up, per second.
+    const glide = (t: number) => {
+      const dt = Math.min(50, t - (glideAt || t)); glideAt = t; glideRaf = 0;
+      let moving = false;
+      for (const it of linked) {
+        if (!it.soft || it.aim === undefined || it.now === undefined) continue;
+        it.now += (it.aim - it.now) * (1 - Math.exp(-it.soft * dt / 1000));
+        if (Math.abs(it.aim - it.now) < 0.0004) it.now = it.aim; else moving = true;
+        write(it, it.now.toFixed(4));
+      }
+      if (moving) glideRaf = requestAnimationFrame(glide); else glideAt = 0;
+    };
+    const aimAt = (it: Linked, v: number) => {
+      if (!it.soft) return write(it, v.toFixed(4));
+      if (it.now === undefined) { it.now = v; write(it, v.toFixed(4)); }
+      it.aim = v;
+      if (!glideRaf) glideRaf = requestAnimationFrame(glide);
+    };
     const link = () => {
       ask = 0;
       for (const it of linked) {
         const { to, top, h, pan } = it;
-        const set = (v: string) => { if (v !== it.last) { it.last = v; for (const el of to) el.style.setProperty(pan ? "--pan" : "--p", v); } };
         const y = top - scrollY;
-        if (y > innerHeight * 1.3 || y + h < -innerHeight * 0.3) { if (!pan) set(y > 0 ? "0" : "1"); continue; }
+        // The footer is last on the page: --f runs 0 to 1 from its first sight until the page runs out.
+        if (it.end) { const v = Math.min(1, Math.max(0, (innerHeight - y) / (Math.min(h, innerHeight) * 0.94))); aimAt(it, 1 - (1 - v) ** 1.5); continue; }
+        if (y > innerHeight * 1.3 || y + h < -innerHeight * 0.3) { if (!pan) aimAt(it, y > 0 ? 0 : 1); continue; }
         // Things near the page's end must still be able to arrive.
         const span = Math.min(innerHeight * 0.62, innerHeight * 0.28 + h * 0.5);
         const v = pan ? (y + h / 2 - innerHeight / 2) / (innerHeight / 2 + h / 2) : (innerHeight * 0.96 - y) / span;
-        set(Math.min(1, Math.max(pan ? -1 : 0, v)).toFixed(4));
+        aimAt(it, Math.min(1, Math.max(pan ? -1 : 0, v)));
       }
     };
     const measure = () => {
       const pageTop = (el: HTMLElement) => { let y = 0; for (let e: HTMLElement | null = el; e; e = e.offsetParent as HTMLElement | null) y += e.offsetTop; return y; };
       linked = [...document.querySelectorAll<HTMLElement>("[data-scrub], [data-pan]")].map((el) => {
         const pan = el.hasAttribute("data-pan");
-        return { to: pan ? [...el.querySelectorAll<HTMLElement>(":scope > img")] : [el], top: pageTop(el), h: el.offsetHeight, pan, last: "" };
+        const old = linked.find((o) => o.to[0] === el && !o.prop);
+        return { to: pan ? [...el.querySelectorAll<HTMLElement>(":scope > img, [data-drift]")] : [el], top: pageTop(el), h: el.offsetHeight, pan, last: old?.last ?? "",
+          soft: el.matches(".visit-card, .pp-cta") ? 2.5 : undefined, now: old?.now, aim: old?.aim };
       });
+      // [data-fill] sections fill in as they rise: --fill runs 0 to 1 on the section itself
+      const keep = (el: HTMLElement, p: string) => linked.find((o) => o.to[0] === el && o.prop === p);
+      for (const el of document.querySelectorAll<HTMLElement>("[data-fill]")) { const o = keep(el, "--fill"); linked.push({ to: [el], top: pageTop(el), h: el.offsetHeight, pan: false, prop: "--fill", last: o?.last ?? "", soft: 2.2, now: o?.now, aim: o?.aim }); }
+      const foot = document.querySelector<HTMLElement>(".footer");
+      if (foot) { const o = keep(foot, "--f"); linked.push({ to: [foot], top: pageTop(foot), h: foot.offsetHeight, pan: false, end: true, prop: "--f", last: o?.last ?? "", soft: 2.4, now: o?.now, aim: o?.aim }); }
       link();
     };
     const onScroll = () => { if (!ask) ask = requestAnimationFrame(link); };
@@ -124,7 +152,7 @@ export default function Motion() {
     if (!reduce) document.querySelectorAll("[data-count]").forEach((el) => counts.observe(el));
 
     return () => {
-      cancelAnimationFrame(ask); sizes.disconnect(); counts.disconnect();
+      cancelAnimationFrame(ask); cancelAnimationFrame(glideRaf); sizes.disconnect(); counts.disconnect();
       removeEventListener("scroll", onScroll); removeEventListener("resize", measure);
       cancelAnimationFrame(raf); io.disconnect();
       document.removeEventListener("click", onClick);
