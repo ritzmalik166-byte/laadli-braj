@@ -268,19 +268,20 @@ li[data-on] > .bm-more { grid-template-rows: 1fr; opacity: 1; }
 /* visit: the night fills in from a square at the centre that grows until it covers the section edge to edge */
 .visit[data-fill] { clip-path: inset(max(0px, 50% - var(--fill, 1) * 50vw) max(0px, 50% - var(--fill, 1) * 50vw)); }
 /* visit: the booking card stands up off the night like a page lifted towards you */
-.visit-card[data-scrub] { --k: clamp(0, (var(--p, 1) - .05) * 1.5, 1); transform: perspective(1400px) translateY(calc((1 - var(--k)) * 110px)) rotateX(calc((1 - var(--k)) * 20deg)) scale(calc(1 - (1 - var(--k)) * .08)); transform-origin: 50% 100%; opacity: clamp(0, var(--k) * 2.2, 1); box-shadow: 0 calc(var(--k) * 30px) calc(var(--k) * 60px) calc(var(--k) * -24px) rgb(0 8 16 / .55); }
+.visit-card[data-scrub] { --k: clamp(0, (var(--p, 1) - .05) * 1.35, 1); --ease: calc(1 - (1 - var(--k)) * (1 - var(--k))); opacity: clamp(0, var(--k) * 1.8, 1); transform: perspective(1600px) translateY(calc((1 - var(--ease)) * 70px)) rotateX(calc((1 - var(--ease)) * 7deg)) scale(calc(1 - (1 - var(--ease)) * .04)); transform-origin: 50% 100%; box-shadow: 0 calc(var(--ease) * 28px) calc(var(--ease) * 56px) calc(var(--ease) * -26px) rgb(0 8 16 / .5); }
+/* the rows of the form follow the card in, one after another */
+.visit-card[data-scrub] > * { --r: clamp(0, (var(--k) - .25 - var(--j, 0) * .06) * 2.6, 1); opacity: var(--r); translate: 0 calc((1 - var(--r)) * 18px); }
+.visit-card > :nth-child(2) { --j: 1; } .visit-card > :nth-child(3) { --j: 2; } .visit-card > :nth-child(4) { --j: 3; } .visit-card > :nth-child(5) { --j: 4; } .visit-card > :nth-child(6) { --j: 5; } .visit-card > :nth-child(7) { --j: 6; } .visit-card > :nth-child(n+8) { --j: 7; }
 .visit-text { translate: 0 calc(var(--pan, 0) * 40px); }
 /* inner pages close the same way: the call to visit fills out from a square at its centre */
 .pp-cta[data-scrub] { --k: var(--p, 1); clip-path: inset(max(0px, 50% - var(--k) * 45vw) max(0px, 50% - var(--k) * 45vw)); }
 .pp-cta[data-scrub] > :not(h2) { opacity: clamp(0, (var(--p, 1) - .35) * 2.2, 1); translate: 0 calc(clamp(0, 1 - (var(--p, 1) - .35) * 2.2, 1) * 36px); }
-/* footer: --f runs 0 to 1 as it rises to the end of the page. The night fills out from a square at its centre,
-   each column comes up out of a soft blur in turn, and a gold line is drawn along the base */
-.footer { --k: var(--f, 1); clip-path: inset(max(0px, 50% - var(--k) * 50vw) max(0px, 50% - var(--k) * 50vw)); }
-.footer-cols > * { --k: clamp(0, (var(--f, 1) - var(--i) * .1) * 1.7, 1); opacity: var(--k); translate: 0 calc((1 - var(--k)) * 110px); rotate: calc((1 - var(--k)) * -4deg); scale: calc(1 - (1 - var(--k)) * .12); transform-origin: 0 100%; filter: blur(calc((1 - var(--k)) * 9px)); }
-.footer-brand p:first-child { letter-spacing: calc((1 - var(--k)) * .3em); }
-.footer-legal { position: relative; border-top-color: transparent; }
-.footer-legal::before { content: ""; position: absolute; inset: -1px 0 auto; height: 1px; background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent); scale: clamp(0, (var(--f, 1) - .3) * 1.8, 1) 1; }
-.footer-legal > * { opacity: clamp(0, (var(--f, 1) - .5) * 2.2, 1); translate: 0 calc(clamp(0, 1 - (var(--f, 1) - .5) * 2.2, 1) * 40px); }
+/* footer: no opening. Like the opening story, it looks around a little as the mouse moves: --lx and --ly
+   (-1 to 1, eased in Motion.tsx) shift a soft moonlight and each column by its own depth, the nearest the most */
+.footer { position: relative; overflow: hidden; isolation: isolate; }
+.footer::before { content: ""; position: absolute; inset: -30% -20%; z-index: -1; pointer-events: none; background: radial-gradient(42% 46% at 30% 30%, rgb(197 164 109 / .13), transparent 70%), radial-gradient(36% 40% at 78% 80%, rgb(23 107 104 / .2), transparent 72%); translate: calc(var(--lx, 0) * -46px) calc(var(--ly, 0) * -30px); }
+.footer-cols > * { --d: calc(26px - var(--i, 0) * 4px); translate: calc(var(--lx, 0) * var(--d)) calc(var(--ly, 0) * var(--d) * .55); }
+.footer-legal { translate: calc(var(--lx, 0) * 6px) calc(var(--ly, 0) * 3px); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .4s; }
 @media (hover: hover) { .card:hover .card-pic img { scale: 1.03; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; } .bm, .bm *, .bm-lay { animation: none !important; } .bm-birds { display: none; } }

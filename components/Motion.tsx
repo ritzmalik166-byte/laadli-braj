@@ -77,13 +77,13 @@ export default function Motion() {
     if (!reduce) document.querySelectorAll("[data-reveal]").forEach((el) => { el.classList.add("will-reveal"); io.observe(el); });
 
     // Scroll-linked movement. --p runs 0 to 1 as an element rises into view,
-    // --pan runs -1 to 1 as a section crosses the screen, --f 0 to 1 as the footer rises; the CSS does the rest.
+    // --pan runs -1 to 1 as a section crosses the screen; the CSS does the rest.
     // Without a script both are unset and everything sits in its final place.
     // Values go only to the elements that move, and only when they change, so a
     // scrolling frame never restyles a whole section.
-    type Linked = { to: HTMLElement[]; top: number; h: number; pan: boolean; end?: boolean; prop?: string; last: string; soft?: number; aim?: number; now?: number };
+    type Linked = { to: HTMLElement[]; top: number; h: number; pan: boolean; prop?: string; last: string; soft?: number; aim?: number; now?: number };
     let linked: Linked[] = [], ask = 0, glideRaf = 0, glideAt = 0;
-    const write = (it: Linked, v: string) => { if (v !== it.last) { it.last = v; for (const el of it.to) el.style.setProperty(it.prop ?? (it.end ? "--f" : it.pan ? "--pan" : "--p"), v); } };
+    const write = (it: Linked, v: string) => { if (v !== it.last) { it.last = v; for (const el of it.to) el.style.setProperty(it.prop ?? (it.pan ? "--pan" : "--p"), v); } };
     // The parts near the end of the page glide after the scroll instead of following it exactly,
     // so even a quick flick fills them in slowly. soft is how quickly they catch up, per second.
     const glide = (t: number) => {
@@ -108,8 +108,6 @@ export default function Motion() {
       for (const it of linked) {
         const { to, top, h, pan } = it;
         const y = top - scrollY;
-        // The footer is last on the page: --f runs 0 to 1 from its first sight until the page runs out.
-        if (it.end) { const v = Math.min(1, Math.max(0, (innerHeight - y) / (Math.min(h, innerHeight) * 0.94))); aimAt(it, 1 - (1 - v) ** 1.5); continue; }
         if (y > innerHeight * 1.3 || y + h < -innerHeight * 0.3) { if (!pan) aimAt(it, y > 0 ? 0 : 1); continue; }
         // Things near the page's end must still be able to arrive.
         const span = Math.min(innerHeight * 0.62, innerHeight * 0.28 + h * 0.5);
@@ -128,13 +126,30 @@ export default function Motion() {
       // [data-fill] sections fill in as they rise: --fill runs 0 to 1 on the section itself
       const keep = (el: HTMLElement, p: string) => linked.find((o) => o.to[0] === el && o.prop === p);
       for (const el of document.querySelectorAll<HTMLElement>("[data-fill]")) { const o = keep(el, "--fill"); linked.push({ to: [el], top: pageTop(el), h: el.offsetHeight, pan: false, prop: "--fill", last: o?.last ?? "", soft: 2.2, now: o?.now, aim: o?.aim }); }
-      const foot = document.querySelector<HTMLElement>(".footer");
-      if (foot) { const o = keep(foot, "--f"); linked.push({ to: [foot], top: pageTop(foot), h: foot.offsetHeight, pan: false, end: true, prop: "--f", last: o?.last ?? "", soft: 2.4, now: o?.now, aim: o?.aim }); }
       link();
     };
     const onScroll = () => { if (!ask) ask = requestAnimationFrame(link); };
     const sizes = new ResizeObserver(measure);
     if (!reduce) { sizes.observe(document.body); addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", measure); }
+
+    // The footer looks around a little as the mouse moves, like the opening story: it eases after the pointer and settles back when it leaves.
+    const foot = document.querySelector<HTMLElement>(".footer");
+    let lookRaf = 0, lookAt = 0, lx = 0, ly = 0, ax = 0, ay = 0;
+    const look = (t: number) => {
+      const dt = Math.min(50, t - (lookAt || t)); lookAt = t;
+      const turn = 1 - Math.exp(-dt / 260);
+      lx += (ax - lx) * turn; ly += (ay - ly) * turn;
+      foot?.style.setProperty("--lx", lx.toFixed(4)); foot?.style.setProperty("--ly", ly.toFixed(4));
+      lookRaf = Math.abs(ax - lx) + Math.abs(ay - ly) > 0.001 ? requestAnimationFrame(look) : (lookAt = 0);
+    };
+    const aim = (x: number, y: number) => { ax = x; ay = y; if (!lookRaf) lookRaf = requestAnimationFrame(look); };
+    const onLook = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || !foot) return;
+      const r = foot.getBoundingClientRect();
+      aim(((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1);
+    };
+    const onLeave = () => aim(0, 0);
+    if (!reduce && foot) { foot.addEventListener("pointermove", onLook, { passive: true }); foot.addEventListener("pointerleave", onLeave); }
 
     // Numbers count up once.
     const counts = new IntersectionObserver((entries) => entries.forEach((en) => {
@@ -152,7 +167,8 @@ export default function Motion() {
     if (!reduce) document.querySelectorAll("[data-count]").forEach((el) => counts.observe(el));
 
     return () => {
-      cancelAnimationFrame(ask); cancelAnimationFrame(glideRaf); sizes.disconnect(); counts.disconnect();
+      cancelAnimationFrame(ask); cancelAnimationFrame(glideRaf); cancelAnimationFrame(lookRaf);
+      foot?.removeEventListener("pointermove", onLook); foot?.removeEventListener("pointerleave", onLeave); sizes.disconnect(); counts.disconnect();
       removeEventListener("scroll", onScroll); removeEventListener("resize", measure);
       cancelAnimationFrame(raf); io.disconnect();
       document.removeEventListener("click", onClick);
