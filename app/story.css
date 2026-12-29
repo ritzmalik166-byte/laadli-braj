@@ -34,7 +34,7 @@
 .story-copy--2 p { text-wrap: balance; }
 .story-copy--3 { top: calc(84px + 52 * var(--u)); width: max(500px, 620 * var(--u)); }
 .story-copy--3 p { max-width: max(450px, 500 * var(--u)); }
-.story-copy--4 { top: calc(84px + 170 * var(--u)); width: min(92vw, max(640px, 800 * var(--u))); }
+.story-copy--4 { top: calc(84px + 90 * var(--u)); width: min(92vw, max(640px, 800 * var(--u))); }
 .story-copy--4 p { margin-top: max(6px, 10 * var(--u)); }
 .story-copy--3, .story-copy--4 { text-shadow: 0 0 10px rgb(255 226 165 / .9), 0 0 22px rgb(255 226 165 / .8); }
 

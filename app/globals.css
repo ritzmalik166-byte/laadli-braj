@@ -441,3 +441,7 @@ li[data-on] > .bm-more { grid-template-rows: 1fr; opacity: 1; }
 /* project card pictures open their project page */
 .card-pic-link { display: block; cursor: pointer; }
 .card-pic-link .card-pic img { transition: filter .4s; } .card-pic-link:hover .card-pic img { filter: brightness(1.06); }
+
+/* header slides away while scrolling down and returns on scroll up */
+.header { transition: translate .4s cubic-bezier(.2,.7,.2,1); }
+.header.header.is-hidden { translate: 0 -100%; transition: translate .4s cubic-bezier(.2,.7,.2,1); }

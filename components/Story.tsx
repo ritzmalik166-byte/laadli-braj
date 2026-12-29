@@ -232,7 +232,7 @@ export default function Story() {
         </div>
         <div className="story-copy story-copy--4 is-later" data-scene="3">
           <h2><Words>What If Life Gave You More Mornings Like These?</Words></h2>
-          <p><strong>LAADLI GROUP</strong> &middot; For the moments worth remembering.</p>
+          <p hidden />
         </div>
 
         <div className="story-actions" data-open={menu || undefined}>
