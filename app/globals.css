@@ -197,6 +197,7 @@ li[data-on] > .bm-more { grid-template-rows: 1fr; opacity: 1; }
 .visit-email { margin-top: 4px; color: var(--paper); }
 .visit-text a:hover { text-decoration: underline; }
 .visit-card { flex: 0 1 520px; align-self: flex-start; min-width: 0; padding: 40px; border-radius: 12px; background: var(--ivory); color: var(--slate); display: flex; flex-direction: column; gap: 18px; }
+.visit-card > h3 { font-size: 36px; line-height: 44px; }
 .visit-tag, .visit-note { font-weight: 500; font-size: 14px; line-height: 22px; }
 .visit-tag button { border: 0; padding: 4px; background: none; color: var(--teal); text-decoration: underline; cursor: pointer; }
 .visit-done > span { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; background: var(--teal); color: var(--paper); }
