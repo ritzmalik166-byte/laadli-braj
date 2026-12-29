@@ -34,7 +34,6 @@ export default function Home() {
             <h2 data-scrub><Words>Where Would You Like to Put Down Roots?</Words></h2>
             <p>View all projects</p>
           </div>
-          <div className="scroll-cue" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M5 12l7 7 7-7" /></svg></div>
           <div className="cards">
             {projects.map((p) => (
               <article className="card" key={p.name} data-scrub>
