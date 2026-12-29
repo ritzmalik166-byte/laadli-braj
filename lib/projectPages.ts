@@ -33,25 +33,25 @@ export const projectPages: ProjectPage[] = [
     title: "The Next Destination of Spiritual Living",
     tagline: "A gated residential plotted township on the prime VIP Road–Sunrakh Road corridor of Vrindavan.",
     hero: { img: P("govindvan", 1), alt: "Entrance gate of Laadli Govindvan by Laadli Group, Vrindavan" },
-    facts: [["Location", "VIP Road–Sunrakh Road, Vrindavan"], ["Project type", "Gated Residential Plots"], ["Status", "Ongoing"], ["Developer", "Laadli Group, since 2010"]],
+    facts: [["Location", "VIP Road–Sunrakh Road, Vrindavan"], ["Project type", "Gated Residential Plotted Township"], ["Status", "Ongoing"], ["Developer", "Laadli Group"]],
     about: {
-      kicker: "About the Project", title: "A Community for Meaningful Life",
+      kicker: "About the Project", title: "A Community for a Meaningful Life",
       paras: [
         "Laadli Govindvan is a landmark gated residential plotted township by Laadli Group, strategically located in the prime VIP Road–Sunrakh Road corridor of Vrindavan. Spread across a vast township, the project offers premium residential plots in a serene and spiritually enriching environment, thoughtfully designed for modern living.",
         "Envisioned as a residential sanctuary rooted in the spiritual soil of Vrindavan, it is a place where life slows down, where mornings begin with calm, and where the surroundings gently encourage mindful living. Every element of the township is planned to respect space, silence, and simplicity — wide internal roads, open green stretches, and an uncluttered layout ensure that the land feels open and alive, never crowded, never rushed.",
         "With well-planned infrastructure, landscaped surroundings, and excellent connectivity to major temples and key destinations, Laadli Govindvan presents an ideal opportunity for both peaceful living and long-term investment.",
       ],
-      quick: [["5 min", "Delhi–Mathura Highway (NH-2)"], ["7 min", "Prem Mandir"], ["45 min", "Jewar International Airport"]],
+      quick: [["5 min", "Delhi–Mathura Highway (NH-19)"], ["7 min", "Prem Mandir"], ["45 min", "Jewar International Airport"]],
     },
     why: {
       kicker: "Why Vrindavan", title: "Where Devotion Meets Growth",
       intro: "Vrindavan is not defined by monuments alone. It is defined by feeling — a city where devotion flows through everyday life, where faith is lived quietly, and where peace is not created; it already exists.",
       img: { src: P("govindvan", 2), alt: "Ghats on the Yamuna at Vrindavan at sunset" },
       cards: [
-        { title: "Sacred Heritage", text: "Vrindavan’s 5,500+ Krishna temples and 5,000-year history make it a global pilgrimage magnet, drawing millions of devotees annually.", img: P("govindvan", 3) },
-        { title: "Tourism Boom", text: "Annual visitors jumped from ~7.7M (2018) to ~79M (2023), fuelling local commerce and projecting ₹42,000+ Cr in tourism income by 2030.", img: P("govindvan", 4) },
-        { title: "Modern Infrastructure", text: "A new 15.3 km six-lane bypass will link NH-44, the Yamuna Expressway and NH-530B, slashing travel time to ~15 minutes and vastly improving access from Delhi–NCR.", img: P("govindvan", 5) },
-        { title: "Emerging Market", text: "Government-led development and booming pilgrimage tourism underpin Vrindavan’s growth, with tourism revenue projected to exceed ₹42,000 Cr by 2030.", img: P("govindvan", 6) },
+        { title: "Sacred Heritage", text: "Vrindavan’s countless Krishna temples and ancient spiritual heritage make it a revered pilgrimage destination for devotees from across the world.", img: P("govindvan", 3) },
+        { title: "Tourism Boom", text: "A steadily growing flow of pilgrims and visitors continues to fuel local commerce and the wider economy of the region.", img: P("govindvan", 4) },
+        { title: "Modern Infrastructure", text: "Ongoing road and infrastructure development is improving connectivity with the Yamuna Expressway and access from Delhi–NCR.", img: P("govindvan", 5) },
+        { title: "Emerging Market", text: "Government-led development and growing pilgrimage tourism underpin Vrindavan’s continued growth.", img: P("govindvan", 6) },
         { title: "Quality of Life", text: "Now a short drive from Delhi–NCR, Vrindavan blends modern amenities with a timeless spiritual heritage, offering residents a serene, culturally rich community.", img: P("govindvan", 7) },
         { title: "Tranquil Retreat", text: "Blessed by the Yamuna’s scenic riverbanks and lush groves, Vrindavan offers an idyllic, peaceful lifestyle enriched with devotional culture." },
       ],
@@ -61,7 +61,7 @@ export const projectPages: ProjectPage[] = [
       cards: [
         { title: "Spiritually Enriched Planning", text: "A thoughtfully designed layout inspired by the calm, order, and timeless rhythm of Vrindavan." },
         { title: "Peaceful Way of Living", text: "A serene residential environment where silence, space, and balance shape everyday life." },
-        { title: "Nature-Led Design", text: "Homes and pathways planned around greenery and open skies, allowing nature to breathe freely." },
+        { title: "Nature-Led Design", text: "Residential plots and landscaped pathways thoughtfully planned around greenery and open spaces, allowing nature to breathe freely." },
         { title: "Connected Yet Secluded", text: "Well-connected to essential routes, while remaining gently distanced from noise and congestion." },
         { title: "Sacred Open Spaces", text: "Open green pockets designed to invite reflection, calm walks, and moments of stillness." },
         { title: "Freedom to Create Your Home", text: "Open plots that allow you to build at your own pace, guided by intention rather than urgency." },
@@ -88,7 +88,7 @@ export const projectPages: ProjectPage[] = [
     },
     location: {
       kicker: "Location Advantage", title: "Seamless Access to Endless Possibilities",
-      list: [["5 min", "Shri Garud Govind Mandir"], ["5 min", "Keshav Madhav Hospital"], ["5 min", "GLA University"], ["5 min", "Delhi–Mathura Highway (NH-2)"], ["7 min", "Prem Mandir"], ["7 min", "ISKCON Temple"], ["7 min", "Chandrodaya Mandir"], ["7 min", "Maa Vaishno Devi & Priyakant Ju (Lotus) Temple"], ["7 min", "KD Medical College"], ["10 min", "Banke Bihari Mandir"], ["20 min", "Yamuna Expressway"], ["45 min", "Jewar International Airport"]],
+      list: [["5 min", "Shri Garud Govind Mandir"], ["5 min", "Keshav Madhav Hospital"], ["5 min", "GLA University"], ["5 min", "Delhi–Mathura Highway (NH-19)"], ["7 min", "Prem Mandir"], ["7 min", "ISKCON Temple"], ["7 min", "Chandrodaya Mandir"], ["7 min", "Maa Vaishno Devi & Priyakant Ju (Lotus) Temple"], ["7 min", "KD Medical College"], ["10 min", "Banke Bihari Mandir"], ["20 min", "Yamuna Expressway"], ["45 min", "Jewar International Airport"]],
       img: { src: P("govindvan", 10), alt: "Location map of Laadli Govindvan, Vrindavan" },
     },
     nature: {
@@ -107,7 +107,7 @@ export const projectPages: ProjectPage[] = [
       ["Where is Laadli Govindvan located?", "Laadli Govindvan is located in the prime VIP Road–Sunrakh Road corridor of Vrindavan, Mathura (Uttar Pradesh) — about 7 minutes from Prem Mandir and ISKCON Temple, 10 minutes from Banke Bihari Mandir and 5 minutes from the Delhi–Mathura Highway (NH-2)."],
       ["What type of property is offered?", "Laadli Govindvan is a gated residential plotted township offering premium residential plots, so you can build a home at your own pace."],
       ["What amenities does the township offer?", "Planned amenities include a club house, kids’ play area, landscape garden, swimming pool, open gym, jogging tracks, sports complex, wide internal roads and 24×7 security."],
-      ["How well connected is the project?", "The project is 20 minutes from the Yamuna Expressway and about 45 minutes from the upcoming Jewar International Airport, with temples, GLA University, KD Medical College and Keshav Madhav Hospital within 5–7 minutes."],
+      ["How well connected is the project?", "The project is 20 minutes from the Yamuna Expressway and about 45 minutes from the Jewar International Airport, with temples, GLA University, KD Medical College and Keshav Madhav Hospital within 5–7 minutes."],
       ["What are the plot sizes and prices?", "Plot sizes, current availability and pricing are shared by our sales team. Use the enquiry form or call +91 703-703-0598 and we’ll send you the latest details."],
       ["Can I visit the site?", "Yes. Book a site visit through the enquiry form and our Relationship Manager will arrange a personalised tour of Laadli Govindvan."],
     ],
@@ -120,7 +120,7 @@ export const projectPages: ProjectPage[] = [
     title: "A Place to Invest in a Timeless Connection",
     tagline: "A gated plotted township on the NH-52 Jaipur–Sikar Highway, about 5 minutes from Shree Khatu Shyam Ji Mandir.",
     hero: { img: P("shyamavan", 1), alt: "Entrance gateway of Laadli Shyamavan by Laadli Group, Khatu Shyam Ji" },
-    facts: [["Location", "Khatu Shyam Ji, Sikar, Rajasthan"], ["Project type", "Gated Residential Plots"], ["Total land area", "12,14,052.91 sq. ft."], ["Developer", "Laadli Group, since 2010"]],
+    facts: [["Location", "Khatu Shyam Ji, Sikar, Rajasthan"], ["Project type", "Gated Residential Plotted Township"], ["Total land area", "12,14,052.91 sq. ft."], ["Developer", "Laadli Group"]],
     about: {
       kicker: "About the Project", title: "Where Faith Becomes Everyday Life",
       paras: [
@@ -133,7 +133,7 @@ export const projectPages: ProjectPage[] = [
     why: {
       kicker: "Why Khatu Shyam Ji", title: "A Sacred Town on the Rise",
       intro: "One of India’s most revered pilgrimage destinations, Khatu Shyam Ji draws devotees throughout the year — and is now growing into a well-connected, well-planned town around its temple.",
-      img: { src: P("shyamavan", 2), alt: "Shyam Villas at Laadli Shyamavan" },
+      img: { src: P("shyamavan", 2), alt: "Illustrative Villa Concept at Laadli Shyamavan" },
       cards: [
         { title: "Sacred Heritage", text: "One of India’s most revered pilgrimage destinations, rooted in the legacy of Barbarika and Lord Shyam.", img: P("shyamavan", 3) },
         { title: "Rising Destination", text: "Growing attention as a pilgrimage and tourism destination is opening opportunities in hospitality, retail, services and real estate.", img: P("shyamavan", 4) },
@@ -181,19 +181,19 @@ export const projectPages: ProjectPage[] = [
     plan: {
       kicker: "Master Plan", title: "A Township Laid Out With Intention",
       text: "Wide avenues, landscaped medians and named gardens run through Laadli Shyamavan — from Padma Sarovar and Nandan Van to Mayur Chowk and Shyam Sarovar — so that every plot sits close to open green space.",
-      facts: [["Total Land Area", "12,14,052.91 sq. ft."], ["Project Type", "Gated Residential Plots"]],
+      facts: [["Total Land Area", "12,14,052.91 sq. ft."], ["Project Type", "Gated Residential Plotted Township"]],
       note: "For the approved layout, available plot sizes and pricing, please contact our sales team.",
       img: { src: P("shyamavan", 16), alt: "Master plan of Laadli Shyamavan" }, cta: "Request Master Plan",
     },
     location: {
       kicker: "Connectivity", title: "Close to Everything That Matters",
-      list: [["1 min", "Old Rao Hotel"], ["2 min", "Shree Shyam Dwar"], ["2 min", "Novanta Multi Speciality Hospital"], ["5 min", "Shree Khatu Shyam Mandir"], ["5 min", "Panch Mukhi Hanuman Temple"], ["5 min", "Baori Railway Station"], ["10 min", "Shree Shyam Kund"], ["10 min", "Gurukripa Public School"], ["10 min", "Jeen Mata Mandir"], ["10 min", "Harshnath Temple"]],
+      list: [["1 min", "Old Rao Hotel"], ["2 min", "Shree Shyam Dwar"], ["2 min", "Novanta Multi Speciality Hospital"], ["5 min", "Shree Khatu Shyam Mandir"], ["5 min", "Panch Mukhi Hanuman Temple"], ["5 min", "Baori Railway Station"], ["10 min", "Shree Shyam Kund"], ["10 min", "Gurukripa Public School"]],
       img: { src: P("shyamavan", 17), alt: "Location map of Laadli Shyamavan on the NH-52 Jaipur–Sikar Highway" },
     },
     gallery: {
       kicker: "Life at Shyamavan", title: "Spaces Named for Shyam Ji",
       intro: "Every garden, avenue and gathering place in the township carries a name drawn from the stories of Khatu and Braj.",
-      pics: [{ img: P("shyamavan", 18), label: "Padma Sarovar" }, { img: P("shyamavan", 19), label: "Aviran" }, { img: P("shyamavan", 20), label: "Shyam Marg" }, { img: P("shyamavan", 2), label: "Shyam Villas" }, { img: P("shyamavan", 21), label: "Mayur Chowk" }, { img: P("shyamavan", 22), label: "Bal Vatika" }, { img: P("shyamavan", 23), label: "Nandan Van" }, { img: P("shyamavan", 24), label: "Shyam Sarovar" }],
+      pics: [{ img: P("shyamavan", 18), label: "Padma Sarovar" }, { img: P("shyamavan", 19), label: "Aviran" }, { img: P("shyamavan", 20), label: "Shyam Marg" }, { img: P("shyamavan", 2), label: "Illustrative Villa Concept" }, { img: P("shyamavan", 21), label: "Mayur Chowk" }, { img: P("shyamavan", 22), label: "Bal Vatika" }, { img: P("shyamavan", 23), label: "Nandan Van" }, { img: P("shyamavan", 24), label: "Shyam Sarovar" }],
     },
     invest: {
       kicker: "Investment Advantage", title: "A Destination With Growing Momentum",
@@ -213,7 +213,7 @@ export const projectPages: ProjectPage[] = [
       ["Where is Laadli Shyamavan located?", "Laadli Shyamavan is on the NH-52 Jaipur–Sikar Highway near Shree Shyam Dwar, Khatu Shyam Ji, District Sikar, Rajasthan — about 5 minutes from Shree Khatu Shyam Ji Mandir and 2 minutes from Shree Shyam Dwar."],
       ["What type of property is offered?", "Laadli Shyamavan is a gated residential plotted township, so you can build your home at your own pace. The total land area of the project is 12,14,052.91 sq. ft."],
       ["What amenities does the township offer?", "Planned amenities include a landscape garden, kids’ play area, swimming pool, open gym, meditation centre and 24×7 security, along with named gardens and avenues across the township."],
-      ["Which temples are close to the project?", "Shree Khatu Shyam Ji Mandir and Panch Mukhi Hanuman Temple are about 5 minutes away, while Shree Shyam Kund, Jeen Mata Mandir and Harshnath Temple are about 10 minutes away. Salasar Balaji is part of the wider pilgrimage circuit."],
+      ["Which temples are close to the project?", "Shree Khatu Shyam Ji Mandir and Panch Mukhi Hanuman Temple are about 5 minutes away, while Shree Shyam Kund is about 10 minutes away. Jeen Mata Mandir and Harshnath Temple are among the revered shrines of the wider region. Salasar Balaji is part of the wider pilgrimage circuit."],
       ["What are the plot sizes and prices?", "Plot sizes, current availability and pricing are shared by our sales team. Use the enquiry form or call +91 703-703-0598 and we’ll send you the latest details."],
       ["Can I visit the site?", "Yes. Book a site visit through the enquiry form and our Relationship Manager will arrange a personalised tour of Laadli Shyamavan."],
     ],
@@ -226,7 +226,7 @@ export const projectPages: ProjectPage[] = [
     title: "Our Next Community in the Land of Shri Krishna",
     tagline: "Pre-launch registrations are open. Register now to hear first about plots, prices and the layout.",
     hero: { img: "/img/radhavan.webp", alt: "Artist’s impression of a garden pavilion at Laadli Radhavan" },
-    facts: [["Location", "Vrindavan"], ["Status", "Coming soon"], ["Developer", "Laadli Group, since 2010"]],
+    facts: [["Location", "Vrindavan"], ["Status", "Coming soon"], ["Developer", "Laadli Group"]],
     about: { kicker: "About the Project", title: "A New Address in Braj", paras: ["Laadli Radhavan is the upcoming community by Laadli Group in Vrindavan. Details of the location, layout, plot sizes and pricing will be shared with registered buyers first."], quick: [] },
     faqs: [
       ["When will Laadli Radhavan launch?", "Pre-launch registrations are open now. Register your interest and our team will share launch details with you first."],

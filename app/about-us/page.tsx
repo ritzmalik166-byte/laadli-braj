@@ -3,7 +3,7 @@ import PageHero from "@/components/PageHero";
 import { site } from "@/lib/site";
 
 // Text from laadligroup.com: our-story, our-leadership, directors-message and why-trust-us.
-export const metadata: Metadata = { title: "About us", description: "Laadli Group, a trusted real estate developer in Vrindavan since 2010." };
+export const metadata: Metadata = { title: "About us", description: "Laadli Group, a trusted real estate developer in Vrindavan." };
 
 const trust = [
   ["Proven Project Delivery", "Successfully delivering thoughtfully planned residential developments with a strong focus on quality."],
@@ -21,10 +21,10 @@ export default function About() {
       <PageHero img="/img/company/our-story.webp" alt="Aerial view of Vrindavan along the Yamuna" kicker="Our Story" title="Laadli Group" tagline="Where dreams come home." />
       <div className="container">
         <section className="pp-sec pp-narrow">
-          <p className="pp-p">Established in 2010 with a vision to redefine modern living in the sacred city of Vrindavan, Laadli Group (Laadli Infra Private Limited) is a trusted real estate developer committed to creating homes that reflect quality, comfort, and timeless values. Inspired by the spiritual charm of Vrindavan, we thoughtfully design every project to offer a perfect balance of modern living and peaceful surroundings. At Laadli Group, we believe a home is much more than four walls — it is a place where families grow, memories are created, and life finds its true meaning.</p>
+          <p className="pp-p">With a vision to redefine modern living in the sacred city of Vrindavan, Laadli Group (Laadli Infra Private Limited) is a trusted real estate developer of Residential Plotted Townships and Apartment Projects that reflect quality, comfort, and timeless values. Inspired by the spiritual charm of Vrindavan, we thoughtfully design every project to offer a perfect balance of modern living and peaceful surroundings. At Laadli Group, we believe every property is a foundation where families grow, memories are created, and life finds its true meaning.</p>
         </section>
 
-        <ul className="pp-stats pp-sec"><li><b>2010</b><span>Established</span></li><li><b>5+</b><span>Projects Delivered</span></li><li><b>1200+</b><span>Happy Families</span></li><li><b>50+</b><span>Acres Developed</span></li></ul>
+        <ul className="pp-stats pp-sec"><li><b>5+</b><span>Projects Delivered</span></li><li><b>1200+</b><span>Happy Families</span></li><li><b>50+</b><span>Acres Developed</span></li></ul>
 
         <section className="pp-sec pp-split pp-top-align">
           <div>
@@ -41,7 +41,7 @@ export default function About() {
 
         <section className="pp-sec pp-narrow">
           <div className="pp-head"><p className="card-type">Why Vrindavan</p><h2>A City of Faith and Growth</h2></div>
-          <p className="pp-p">Vrindavan is the divine birthplace of Lord Krishna’s eternal pastimes and home to world-famous temples and sacred landmarks. The city is witnessing continuous growth through modern infrastructure projects, supported by major government infrastructure and tourism development initiatives, with easy access to Mathura, the Yamuna Expressway, NH-19, and major transport hubs. Increasing demand is driving consistent property appreciation, and rising property values offer excellent appreciation prospects — all within a calm, green, and spiritually enriching environment.</p>
+          <p className="pp-p">Vrindavan is a sacred land associated with Lord Krishna’s childhood and divine pastimes, and is home to world-famous temples and sacred landmarks. The city is witnessing continuous growth through modern infrastructure projects, supported by major government infrastructure and tourism development initiatives, with easy access to Mathura, the Yamuna Expressway, NH-19, and major transport hubs. Increasing demand is driving consistent property appreciation, and rising property values offer excellent appreciation prospects — all within a calm, green, and spiritually enriching environment.</p>
         </section>
 
         <section className="pp-sec pp-split" id="leadership">
@@ -58,9 +58,9 @@ export default function About() {
           <div>
             <div className="pp-head"><p className="card-type">Director’s Message</p><h2>A Message from Our Director</h2><p className="pp-intro">Building with purpose, delivering with integrity.</p></div>
             <p className="pp-p">Dear Customers, Partners and Well-wishers,</p>
-            <p className="pp-p">At Laadli Group, we believe that every property is more than just a piece of land — it is a foundation for dreams, growth, and a better future. Since our establishment in 2010, this belief has guided every decision we make and every project we deliver.</p>
-            <p className="pp-p">Our commitment has always been to deliver developments that reflect quality, transparency, and long-term value. From Chandroday Enclave and Shree Vrinda Garden to Vrindawali Farms, Shreeji Upvan and Shree Shyama Upvan, each project we have delivered stands as a testament to thoughtful planning, honest dealings, and attention to detail. Today, with Laadli Govindvan on the prime VIP Road–Sunrakh Road corridor of Vrindavan and Laadli Shyamvan in the spiritually significant region of Khatu Shyam Ji, we continue that journey with the same dedication.</p>
-            <p className="pp-p">Vrindavan is a city of immense spiritual significance and growing opportunity. With improving connectivity through the Yamuna Expressway and the upcoming Noida International Airport at Jewar, the region is entering an exciting new chapter. Through our developments, we aim to create thoughtfully planned communities that offer modern infrastructure while preserving the peace and heritage that make this city truly special.</p>
+            <p className="pp-p">At Laadli Group, we believe that every property is more than just a piece of land — it is a foundation for dreams, growth, and a better future. Since our establishment, this belief has guided every decision we make and every project we deliver.</p>
+            <p className="pp-p">Our commitment has always been to deliver developments that reflect quality, transparency, and long-term value. From Chandroday Enclave and Shree Vrinda Garden to Vrindawali Farms, Shreeji Upvan and Shree Shyama Upvan, each project we have delivered stands as a testament to thoughtful planning, honest dealings, and attention to detail. Today, with Laadli Govindvan on the prime VIP Road–Sunrakh Road corridor of Vrindavan and Laadli Shyamavan in the spiritually significant region of Khatu Shyam Ji, we continue that journey with the same dedication.</p>
+            <p className="pp-p">Vrindavan is a city of immense spiritual significance and growing opportunity. With improving connectivity through the Yamuna Expressway and the Noida International Airport at Jewar, the region is entering an exciting new chapter. Through our developments, we aim to create thoughtfully planned communities that offer modern infrastructure while preserving the peace and heritage that make this city truly special.</p>
             <p className="pp-p">For us, trust is earned through action. That is why complete legal transparency, clear documentation, and timely project delivery sit at the heart of everything we do — and why our team remains committed to supporting every customer before, during, and after their purchase.</p>
             <p className="pp-p">I sincerely thank our customers, partners, and well-wishers for their continued trust and support. Your confidence inspires us to keep building with integrity, excellence, and a vision for a brighter tomorrow.</p>
             <p className="pp-p">Warm regards,<br /><b>Shivam Chaudhary</b><br />Director, Laadli Group</p>
@@ -85,12 +85,12 @@ export default function About() {
             </div>
             <img className="pp-side" src="/img/company/why-trust-us.webp" alt="Laadli Group, Vrindavan" loading="lazy" />
           </div>
-          <div className="pp-head pp-sec"><p className="card-type">Our Promise</p><h2>Why Customers Trust Us</h2><p className="pp-intro">Six commitments that have earned the trust of our customers and stakeholders since 2010.</p></div>
+          <div className="pp-head pp-sec"><p className="card-type">Our Promise</p><h2>Why Customers Trust Us</h2><p className="pp-intro">Six commitments that have earned the trust of our customers and stakeholders over the years.</p></div>
           <div className="pp-cards">{trust.map(([t, d], i) => <article key={t} className="pp-card"><p className="card-type">0{i + 1}</p><h3>{t}</h3><p>{d}</p></article>)}</div>
         </section>
 
         <section className="pp-sec pp-cta">
-          <h2>Find your home in Vrindavan</h2><p>Reach out to our team to learn more about our projects.</p>
+          <h2>Explore Laadli’s Residential Developments</h2><p>Reach out to our team to learn more about our projects.</p>
           <div className="pp-actions"><a className="btn btn--primary" href="/contact/">Contact us</a><a className="btn btn--secondary" href={site.phone.href}>Call {site.phone.display}</a></div>
         </section>
       </div>
