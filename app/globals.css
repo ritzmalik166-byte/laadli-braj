@@ -42,7 +42,7 @@ button { font: inherit; color: inherit; }
 .btn:disabled { opacity: .6; cursor: default; }
 
 /* Header */
-.header { position: fixed; z-index: 20; inset: 0 0 auto; height: var(--header); padding-inline: 48px; display: flex; align-items: center; justify-content: space-between; background: var(--ivory); color: var(--navy); font-weight: 600; font-size: 18px; line-height: 26px; }
+.header { position: fixed; z-index: 20; inset: 0 0 auto; height: var(--header); padding-inline: 48px; display: flex; align-items: center; justify-content: space-between; background: var(--ivory); color: var(--navy); font-weight: 600; font-size: 16px; line-height: 24px; }
 .logo { display: flex; align-items: center; gap: 12px; font: 600 22px/28px var(--display); }
 .nav { display: flex; gap: 36px; }
 .nav a, .header-phone { padding-block: 8px; }
