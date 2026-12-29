@@ -60,7 +60,10 @@ export default function Story() {
         const shown = n === from ? 1 - t : n === from + 1 ? t : 0;
         b.el.style.opacity = shown.toFixed(3);
         if (!shown) return;
-        const a = boxes[from][k], z = boxes[from + 1][k], mix = (u: number, v: number) => u + (v - u) * t;
+        const a = boxes[from][k], z = boxes[from + 1][k];
+        // a missing line (hidden, no size) has nowhere to travel to: its partner just fades where it stands
+        if (!a.el.offsetWidth || !z.el.offsetWidth) { b.el.style.transform = "none"; return; }
+        const mix = (u: number, v: number) => u + (v - u) * t;
         b.el.style.transform = `translate3d(${(mix(a.x, z.x) - b.x).toFixed(1)}px, ${(mix(a.y, z.y) - b.y).toFixed(1)}px, 0) scale(${(mix(a.size, z.size) / b.size).toFixed(4)})`;
       }));
       // read live: the heading can move after measuring (late styles), and the buttons must stay under it
