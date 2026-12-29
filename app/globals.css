@@ -266,7 +266,7 @@ li[data-on] > .bm-more { grid-template-rows: 1fr; opacity: 1; }
 .pp .will-reveal[style*="--i"] { transition-delay: calc(min(var(--i), 5) * .1s); }
 .pp-hero { overflow: hidden; } .pp-hero-img { transform: translateY(calc(var(--pan, 0) * -40px)) scale(1.08); will-change: transform; }
 /* visit: the night fills in from a square at the centre that grows until it covers the section edge to edge */
-.visit[data-fill] { clip-path: inset(max(0px, 50% - var(--fill, 1) * 50vw) max(0px, 50% - var(--fill, 1) * 50vw)); }
+.visit[data-fill] { clip-path: inset(max(0px, 50% - var(--fill, 1) * max(50vw, 50%)) max(0px, 50% - var(--fill, 1) * 50vw)); }
 /* visit: the booking card stands up off the night like a page lifted towards you */
 .visit-card[data-scrub] { --k: clamp(0, (var(--p, 1) - .05) * 1.35, 1); --ease: calc(1 - (1 - var(--k)) * (1 - var(--k))); opacity: clamp(0, var(--k) * 1.8, 1); transform: perspective(1600px) translateY(calc((1 - var(--ease)) * 70px)) rotateX(calc((1 - var(--ease)) * 7deg)) scale(calc(1 - (1 - var(--ease)) * .04)); transform-origin: 50% 100%; box-shadow: 0 calc(var(--ease) * 28px) calc(var(--ease) * 56px) calc(var(--ease) * -26px) rgb(0 8 16 / .5); }
 /* the rows of the form follow the card in, one after another */
@@ -274,7 +274,7 @@ li[data-on] > .bm-more { grid-template-rows: 1fr; opacity: 1; }
 .visit-card > :nth-child(2) { --j: 1; } .visit-card > :nth-child(3) { --j: 2; } .visit-card > :nth-child(4) { --j: 3; } .visit-card > :nth-child(5) { --j: 4; } .visit-card > :nth-child(6) { --j: 5; } .visit-card > :nth-child(7) { --j: 6; } .visit-card > :nth-child(n+8) { --j: 7; }
 .visit-text { translate: 0 calc(var(--pan, 0) * 40px); }
 /* inner pages close the same way: the call to visit fills out from a square at its centre */
-.pp-cta[data-scrub] { --k: var(--p, 1); clip-path: inset(max(0px, 50% - var(--k) * 45vw) max(0px, 50% - var(--k) * 45vw)); }
+.pp-cta[data-scrub] { --k: var(--p, 1); clip-path: inset(max(0px, 50% - var(--k) * max(45vw, 50%)) max(0px, 50% - var(--k) * 45vw)); }
 .pp-cta[data-scrub] > :not(h2) { opacity: clamp(0, (var(--p, 1) - .35) * 2.2, 1); translate: 0 calc(clamp(0, 1 - (var(--p, 1) - .35) * 2.2, 1) * 36px); }
 /* footer: no opening. Like the opening story, it looks around a little as the mouse moves: --lx and --ly
    (-1 to 1, eased in Motion.tsx) shift a soft moonlight and each column by its own depth, the nearest the most */
@@ -471,4 +471,10 @@ li[data-on] > .bm-more { grid-template-rows: 1fr; opacity: 1; }
   .is-open .menu-button i:nth-child(1) { top: 21px; transform: rotate(45deg); }
   .is-open .menu-button i:nth-child(2) { opacity: 0; }
   .is-open .menu-button i:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+}
+/* project cards, phones: one card fills the screen, so the arch opens upward at full width instead of
+   growing in from the sides, and the words come in early, so no half-open card leaves empty space */
+@media (max-width: 767px) {
+  .card-pic { clip-path: inset(calc(var(--o) * 30%) 0 0 0 round 999px 999px 8px 8px); }
+  .card > :not(.card-pic, .card-pic-link) { opacity: clamp(0, (var(--p, 1) - .15) * 2.5, 1); transform: translateY(calc(clamp(0, 1 - (var(--p, 1) - .15) * 2.5, 1) * 24px)); }
 }

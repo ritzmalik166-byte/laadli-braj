@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { HeroFilm } from "./HeroFilm";
 import Words from "./Words";
 import { site } from "@/lib/site";
 import type { ProjectPage as P } from "@/lib/projectPages";
@@ -14,7 +15,7 @@ export default function ProjectPage({ p }: { p: P }) {
   const visit = soon ? "Register interest" : "Book a site visit";
   return (
     <main className="pp">
-      <section className="pp-hero" data-pan><Img src={p.hero.img} alt={p.hero.alt} className="pp-hero-img" still /></section>
+      <section className="pp-hero" data-pan><HeroFilm src={p.hero.film} label={`Film of ${p.name}`} /></section>
       <section className="pp-intro-block">
         <div className="container pp-hero-text">
           <p className="card-type">{p.eyebrow}</p>

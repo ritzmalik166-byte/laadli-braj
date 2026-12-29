@@ -5,7 +5,7 @@ type Pic = { img: string; label: string };
 
 export type ProjectPage = {
   slug: string; name: string; eyebrow: string; title: string; tagline: string;
-  hero: { img: string; alt: string };
+  hero: { film: string };
   facts: [string, string][];
   about: { kicker: string; title: string; paras: string[]; quick: [string, string][] };
   why?: { kicker: string; title: string; intro: string; img?: { src: string; alt: string }; cards: Card[] };
@@ -32,7 +32,7 @@ export const projectPages: ProjectPage[] = [
     eyebrow: "Ongoing Project · Vrindavan",
     title: "The Next Destination of Spiritual Living",
     tagline: "A gated residential plotted township on the prime VIP Road–Sunrakh Road corridor of Vrindavan.",
-    hero: { img: P("govindvan", 1), alt: "Entrance gate of Laadli Govindvan by Laadli Group, Vrindavan" },
+    hero: { film: "/video/govindvan.mp4" },
     facts: [["Location", "VIP Road–Sunrakh Road, Vrindavan"], ["Project type", "Gated Residential Plotted Township"], ["Status", "Ongoing"], ["Developer", "Laadli Group"]],
     about: {
       kicker: "About the Project", title: "A Community for a Meaningful Life",
@@ -119,7 +119,7 @@ export const projectPages: ProjectPage[] = [
     eyebrow: "Residential Plots · Khatu Shyam Ji, Rajasthan",
     title: "A Place to Invest in a Timeless Connection",
     tagline: "A gated plotted township on the NH-52 Jaipur–Sikar Highway, about 5 minutes from Shree Khatu Shyam Ji Mandir.",
-    hero: { img: P("shyamavan", 1), alt: "Entrance gateway of Laadli Shyamavan by Laadli Group, Khatu Shyam Ji" },
+    hero: { film: "/video/shyamavan.mp4" },
     facts: [["Location", "Khatu Shyam Ji, Sikar, Rajasthan"], ["Project type", "Gated Residential Plotted Township"], ["Total land area", "12,14,052.91 sq. ft."], ["Developer", "Laadli Group"]],
     about: {
       kicker: "About the Project", title: "Where Faith Becomes Everyday Life",
@@ -225,7 +225,7 @@ export const projectPages: ProjectPage[] = [
     eyebrow: "Coming Soon · Vrindavan",
     title: "Our Next Community in the Land of Shri Krishna",
     tagline: "Pre-launch registrations are open. Register now to hear first about plots, prices and the layout.",
-    hero: { img: "/img/radhavan.webp", alt: "Artist’s impression of a garden pavilion at Laadli Radhavan" },
+    hero: { film: "/video/radhavan.mp4#t=0.5" },
     facts: [["Location", "Vrindavan"], ["Status", "Coming soon"], ["Developer", "Laadli Group"]],
     about: { kicker: "About the Project", title: "A New Address in Braj", paras: ["Laadli Radhavan is the upcoming community by Laadli Group in Vrindavan. Details of the location, layout, plot sizes and pricing will be shared with registered buyers first."], quick: [] },
     faqs: [
