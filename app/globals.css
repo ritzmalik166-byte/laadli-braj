@@ -456,7 +456,9 @@ li[data-on] > .bm-more { grid-template-rows: 1fr; opacity: 1; }
 @keyframes cue-blink { 0%, 100% { opacity: .25; transform: translateY(-4px); } 50% { opacity: 1; transform: translateY(4px); } }
 
 /* project card pictures open their project page */
-.card-pic-link { display: block; cursor: pointer; }
+/* the link, not the picture, is the card's own child, so it carries the full width and the tablet row span */
+.card-pic-link { display: block; width: 100%; cursor: pointer; }
+@media (min-width: 768px) and (max-width: 1023px) { .card-pic-link { grid-row: 1 / 3; } }
 .card-pic-link .card-pic img { transition: filter .4s; } .card-pic-link:hover .card-pic img { filter: brightness(1.06); }
 
 /* header slides away while scrolling down and returns on scroll up */

@@ -32,7 +32,7 @@ export const projectPages: ProjectPage[] = [
     eyebrow: "Ongoing Project · Vrindavan",
     title: "The Next Destination of Spiritual Living",
     tagline: "A gated residential plotted township on the prime VIP Road–Sunrakh Road corridor of Vrindavan.",
-    hero: { film: "/video/govindvan.mp4" },
+    hero: { film: "/video/govindvan" },
     facts: [["Location", "VIP Road–Sunrakh Road, Vrindavan"], ["Project type", "Gated Residential Plotted Township"], ["Status", "Ongoing"], ["Developer", "Laadli Group"]],
     about: {
       kicker: "About the Project", title: "A Community for a Meaningful Life",
@@ -119,7 +119,7 @@ export const projectPages: ProjectPage[] = [
     eyebrow: "Residential Plots · Khatu Shyam Ji, Rajasthan",
     title: "A Place to Invest in a Timeless Connection",
     tagline: "A gated plotted township on the NH-52 Jaipur–Sikar Highway, about 5 minutes from Shree Khatu Shyam Ji Mandir.",
-    hero: { film: "/video/shyamavan.mp4" },
+    hero: { film: "/video/shyamavan" },
     facts: [["Location", "Khatu Shyam Ji, Sikar, Rajasthan"], ["Project type", "Gated Residential Plotted Township"], ["Total land area", "12,14,052.91 sq. ft."], ["Developer", "Laadli Group"]],
     about: {
       kicker: "About the Project", title: "Where Faith Becomes Everyday Life",
@@ -225,7 +225,7 @@ export const projectPages: ProjectPage[] = [
     eyebrow: "Coming Soon · Vrindavan",
     title: "Our Next Community in the Land of Shri Krishna",
     tagline: "Pre-launch registrations are open. Register now to hear first about plots, prices and the layout.",
-    hero: { film: "/video/radhavan.mp4#t=0.5" },
+    hero: { film: "/video/radhavan" },
     facts: [["Location", "Vrindavan"], ["Status", "Coming soon"], ["Developer", "Laadli Group"]],
     about: { kicker: "About the Project", title: "A New Address in Braj", paras: ["Laadli Radhavan is the upcoming community by Laadli Group in Vrindavan. Details of the location, layout, plot sizes and pricing will be shared with registered buyers first."], quick: [] },
     faqs: [

@@ -23,6 +23,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning className={`${display.variable} ${body.variable}`}>
       <body>
+        {/* start the hero film on its first frames, before the app script arrives; anyone who prefers no motion keeps the still */}
+        <script dangerouslySetInnerHTML={{ __html: `document.addEventListener("loadedmetadata",function(e){var v=e.target;if(!v.autoplay)return;if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.autoplay=false;v.pause()}else{v.muted=true;v.play().catch(function(){})}},true)` }} />
         <Header />
         {children}
         <Footer />
