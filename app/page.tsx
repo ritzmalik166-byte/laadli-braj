@@ -19,8 +19,8 @@ export default function Home() {
         <div className="container about-row">
           <KrishnaArch />
           <div className="about-text">
-            <h2 data-scrub><Words>A home is not just a place to live. It is a place to belong.</Words></h2>
-            <p className="lead" data-reveal>Laadli Group is a real estate developer rooted in Vrindavan. We plan communities where devotion, comfort and modern living sit side by side, with peace, good connections and long-term value for the families who move in.</p>
+            <h2 data-scrub><Words>Some Places You Visit. Others Become a Part of Your Life.</Words></h2>
+            <p className="lead" data-reveal>Laadli Group develops thoughtfully planned residential plotted townships and apartment projects, bringing together spiritual heritage, modern infrastructure and long-term value.</p>
             <dl className="numbers" data-reveal>
               {stats.map(([v, l]) => <div key={l}><dt>{l}</dt><dd data-count>{v}</dd></div>)}
             </dl>
@@ -31,14 +31,14 @@ export default function Home() {
       <section className="section projects" id="projects">
         <div className="container">
           <div className="head-row">
-            <h2 data-scrub><Words>Find your community</Words></h2>
+            <h2 data-scrub><Words>Where Would You Like to Put Down Roots?</Words></h2>
             <p>View all projects</p>
           </div>
           <div className="scroll-cue" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M5 12l7 7 7-7" /></svg></div>
           <div className="cards">
             {projects.map((p) => (
               <article className="card" key={p.name} data-scrub>
-                <div className="arch card-pic"><Picture name={p.image} alt={p.alt} sizes="(max-width: 767px) 100vw, 405px" /></div>
+                <a className="card-pic-link" href={`/${p.name.toLowerCase().replace(" ", "-")}/`} aria-label={`Open ${p.name}`}><div className="arch card-pic"><Picture name={p.image} alt={p.alt} sizes="(max-width: 767px) 100vw, 405px" /></div></a>
                 <div>
                   <h3>{p.name}</h3>
                   <p className="card-type">{p.type}</p>
@@ -56,7 +56,7 @@ export default function Home() {
       <section className="section amenities" id="amenities">
         <div className="container">
           <div className="head-row">
-            <h2 data-scrub><Words>{"Everyday life,\nwith room to breathe"}</Words></h2>
+            <h2 data-scrub><Words>{"Because Life Happens\nBeyond Your Plot, Too"}</Words></h2>
             <p className="amenities-note"><span className="for-mouse">Hover over a panel to open it.</span><span className="for-touch">Tap a panel to open it.</span> Each one leads to photos and details.</p>
           </div>
           <Amenities />
@@ -73,8 +73,8 @@ export default function Home() {
         <Picture className="visit-bg" name="night" alt="" />
         <div className="container visit-row">
           <div className="visit-text">
-            <h2 data-scrub><Words>Come and see it for yourself</Words></h2>
-            <p>Walk the avenues, sit by the water and ask us anything. We will plan the visit around your day.</p>
+            <h2 data-scrub><Words>See the Land. Picture What Comes Next.</Words></h2>
+            <p>Explore the project site, understand the planned development and let our team guide you through the available options.</p>
             <a className="visit-phone" href={site.phone.href}>{site.phone.display}</a>
             <a className="visit-email" href={`mailto:${site.email}`}>{site.email}</a>
           </div>

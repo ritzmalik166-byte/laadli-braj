@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
 let lenis: Lenis | null = null;
@@ -18,6 +19,8 @@ export function scrollToY(y: number, duration = 1.4) {
   (as in the prototype) rather than scrolling through every scene.
 */
 export default function Motion() {
+  // every page gets its own reveals and scroll links, also after moving between pages in the app
+  const path = usePathname();
   useEffect(() => {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
@@ -109,6 +112,7 @@ export default function Motion() {
     const counts = new IntersectionObserver((entries) => entries.forEach((en) => {
       if (!en.isIntersecting) return;
       counts.unobserve(en.target);
+      en.target.classList.add("is-counting");
       const full = en.target.textContent ?? "", end = parseInt(full, 10), t0 = performance.now();
       const step = (t: number) => {
         const k = Math.min(1, Math.max(0, (t - t0) / 1600));
@@ -126,6 +130,6 @@ export default function Motion() {
       document.removeEventListener("click", onClick);
       lenis?.destroy(); lenis = null;
     };
-  }, []);
+  }, [path]);
   return null;
 }

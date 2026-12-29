@@ -63,6 +63,8 @@ export default function Story() {
         const a = boxes[from][k], z = boxes[from + 1][k], mix = (u: number, v: number) => u + (v - u) * t;
         b.el.style.transform = `translate3d(${(mix(a.x, z.x) - b.x).toFixed(1)}px, ${(mix(a.y, z.y) - b.y).toFixed(1)}px, 0) scale(${(mix(a.size, z.size) / b.size).toFixed(4)})`;
       }));
+      // read live: the heading can move after measuring (late styles), and the buttons must stay under it
+      startY = copies[0].offsetTop + copies[0].offsetHeight + 30; endY = actions.offsetTop;
       actions.style.transform = `translate3d(0, ${((startY - endY) * (1 - ease(Math.min(1, said)))).toFixed(1)}px, 0)`;
     };
 
@@ -180,12 +182,15 @@ export default function Story() {
     rouse();
     addEventListener("loader:done", rouse);
     document.fonts?.ready.then(() => { measure(); draw(); });
+    // re-measure when the opening heading changes height (late font, new copy, styles), so the buttons stay under it
+    const headingSize = new ResizeObserver(() => { measure(); draw(); });
+    headingSize.observe(copies[0]);
     addEventListener("scroll", wake, { passive: true });
     addEventListener("resize", onResize);
     addEventListener("story:snap", snap);
     reduce.addEventListener("change", reset);
     return () => {
-      cancelAnimationFrame(raf); io.disconnect(); ready.disconnect(); living?.destroy();
+      cancelAnimationFrame(raf); io.disconnect(); headingSize.disconnect(); ready.disconnect(); living?.destroy();
       stage.removeEventListener("pointermove", onLook);
       removeEventListener("loader:done", rouse);
       removeEventListener("scroll", wake);
@@ -214,19 +219,19 @@ export default function Story() {
         <canvas className="story-living" aria-hidden />
 
         <div className="story-copy story-copy--1" data-scene="0">
-          <h1><Words>{"Years from now, which\nmornings will you remember?"}</Words></h1>
-          <p>Before dawn in the groves of Braj, at Laadli Group&rsquo;s communities in Vrindavan.</p>
+          <h1><Words>{"Years From Now, Which\nMornings Will You Remember?"}</Words></h1>
+          <p hidden />
         </div>
         <div className="story-copy story-copy--2 is-later" data-scene="1">
-          <h2><Words>{"Perhaps the one that made\nyou stop and listen."}</Words></h2>
+          <h2><Words>{"Perhaps the One That Made\nYou Stop and Listen."}</Words></h2>
           <p>Krishna&rsquo;s flute, carried across the riverbank.</p>
         </div>
         <div className="story-copy story-copy--3 is-later" data-scene="2">
-          <h2><Words>{"The one where you forgot\nall about time."}</Words></h2>
+          <h2><Words>{"The One Where You Forgot\nAll About Time."}</Words></h2>
           <p>Or the one you wished would last a little longer&hellip;</p>
         </div>
         <div className="story-copy story-copy--4 is-later" data-scene="3">
-          <h2><Words>What if life gave you more mornings like these?</Words></h2>
+          <h2><Words>What If Life Gave You More Mornings Like These?</Words></h2>
           <p><strong>LAADLI GROUP</strong> &middot; For the moments worth remembering.</p>
         </div>
 

@@ -26,6 +26,8 @@
 .story-copy--1 { top: calc(84px + 130 * var(--u)); width: max(480px, 560 * var(--u)); }
 .story-copy--1 h1 { font-size: max(42px, 64 * var(--u)); line-height: 1.0625; letter-spacing: -.01em; }
 .story-copy--1 p { width: max(450px, 500 * var(--u)); }
+/* wide screens: the opening question sits on two lines */
+@media (min-width: 1024px) and (min-height: 561px) and (min-aspect-ratio: 4/5) { .story-copy--1 { top: calc(84px + 200 * var(--u)); width: max(900px, 1000 * var(--u)); } .story-copy--1 h1 { white-space: nowrap; } html:not(.is-ready) .story-actions { top: calc(84px + 370 * var(--u)); } }
 /* In line with the logo above it; two lines of heading, two of text. */
 .story-copy--2 { top: calc(84px + 86 * var(--u)); left: 48px; right: auto; margin-inline: 0; width: max(490px, 550 * var(--u)); text-align: left; }
 .story-copy--2 h2 { white-space: nowrap; }

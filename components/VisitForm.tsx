@@ -88,19 +88,19 @@ export default function VisitForm() {
 
   return (
     <form className="visit-card" onSubmit={submit} noValidate>
-      <h3>Book a site visit</h3>
+      <h3>Book a Site Visit</h3>
       {request && <p className="visit-tag">Also asking for: {request.toLowerCase()} <button type="button" onClick={() => setRequest("")}>Remove</button></p>}
       <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="sr-only" aria-hidden />
-      {field("name", "Full name", { placeholder: "Enter your name", autoComplete: "name", required: true })}
+      {field("name", "Full Name", { placeholder: "Enter Your Name", autoComplete: "name", required: true })}
       <div className="field-row">
-        {field("phone", "Phone number", { placeholder: "+91", type: "tel", autoComplete: "tel", required: true })}
+        {field("phone", "Phone Number", { placeholder: "+91", type: "tel", autoComplete: "tel", required: true })}
         {field("email", "Email", { placeholder: "you@example.com", type: "email", autoComplete: "email" })}
       </div>
       <div className="field-row">
         <Select label="Community" options={[...communities]} value={community} onChange={setCommunity} />
-        <Select label="Budget" options={budgets} value={budget} onChange={setBudget} placeholder="Select a budget" />
+        <Select label="Budget" options={budgets} value={budget} onChange={setBudget} placeholder="Select a Budget" />
       </div>
-      <Select label="Preferred date" options={days} value={date} onChange={setDate} placeholder="Select a date" />
+      <Select label="Preferred Date" options={days} value={date} onChange={setDate} placeholder="Select a Date" />
       {status === "error" && <p className="field-error" role="alert">We could not send this just now. Please try again, or call {site.phone.display}.</p>}
       <button className="btn btn--primary btn--block" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Book a Site Visit"}</button>
       <p className="visit-note">By submitting, you agree to be contacted by Laadli Group about its projects.</p>

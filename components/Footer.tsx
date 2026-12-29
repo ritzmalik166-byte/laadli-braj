@@ -7,8 +7,8 @@ export default function Footer() {
       <div className="container">
         <div className="footer-cols">
           <div className="footer-brand"><p>Laadli Group</p><p>Where dreams come home</p></div>
-          <div><h3>Corporate office</h3><p>Near Omaxe Eternity,</p><p>Vrindavan, Uttar Pradesh 281121</p></div>
-          <div><h3>Noida office</h3><p>2B, Tapasya Corp Heights, Sector 126,</p><p>Noida, Uttar Pradesh 201313</p></div>
+          <div><h3>Corporate Office</h3><p>Near Omaxe Eternity,</p><p>Vrindavan, Uttar Pradesh 281121</p></div>
+          <div><h3>Noida Office</h3><p>2B, Tapasya Corp Heights, Sector 126,</p><p>Noida, Uttar Pradesh 201313</p></div>
           <nav aria-label="Projects">
             <h3>Projects</h3>
             <a href="/laadli-govindvan/">Laadli Govindvan</a>
@@ -17,7 +17,7 @@ export default function Footer() {
           </nav>
           <nav aria-label="Company">
             <h3>Company</h3>
-            <a href="/about-us/">About us</a>
+            <a href="/about-us/">About Us</a>
             <a href="/careers/">Careers</a>
             <a href="/contact/">Contact</a>
           </nav>

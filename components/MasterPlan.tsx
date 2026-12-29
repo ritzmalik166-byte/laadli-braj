@@ -22,8 +22,8 @@ export default function MasterPlan() {
       <div className="container">
         <div className="head-row">
           <div>
-            <h2 data-scrub><Words>Walk through the master plan</Words></h2>
-            <p className="lead">Select a place on the map to see it up close, or go straight to available plots.</p>
+            <h2 data-scrub><Words>Explore the Master Plan</Words></h2>
+            <p className="lead">Select a project to explore its indicative layout. Contact our team for approved plans, plot sizes and availability.</p>
           </div>
           <div className="tabs" role="group" aria-label="Community">
             {communities.map((c) => (
@@ -47,14 +47,14 @@ export default function MasterPlan() {
               </button>
             );
           })}
-          {near && <button type="button" className="map-back" onClick={() => setPin(null)}>See the full map</button>}
+          {near && <button type="button" className="map-back" onClick={() => setPin(null)}>See the Full Map</button>}
         </div>
         </div>
 
         <div className="plan-actions">
           <div>
-            <a className="btn btn--gold" href="/#visit" data-community={community} data-request="Plot availability">Check plot availability</a>
-            <a className="btn btn--dark" href="/#visit" data-community={community} data-request="Brochure">Download brochure</a>
+            <a className="btn btn--gold" href="/#visit" data-community={community} data-request="Plot availability">Enquire About Plot Availability</a>
+            <a className="btn btn--dark" href="/#visit" data-community={community} data-request="Brochure">Request Brochure</a>
           </div>
           <p>Indicative illustration. Final layout as per approved plans.</p>
         </div>

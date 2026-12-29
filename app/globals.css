@@ -42,7 +42,7 @@ button { font: inherit; color: inherit; }
 .btn:disabled { opacity: .6; cursor: default; }
 
 /* Header */
-.header { position: fixed; z-index: 20; inset: 0 0 auto; height: var(--header); padding-inline: 48px; display: flex; align-items: center; justify-content: space-between; background: var(--ivory); color: var(--navy); font-weight: 500; font-size: 14px; line-height: 22px; }
+.header { position: fixed; z-index: 20; inset: 0 0 auto; height: var(--header); padding-inline: 48px; display: flex; align-items: center; justify-content: space-between; background: var(--ivory); color: var(--navy); font-weight: 600; font-size: 18px; line-height: 26px; }
 .logo { display: flex; align-items: center; gap: 12px; font: 600 22px/28px var(--display); }
 .nav { display: flex; gap: 36px; }
 .nav a, .header-phone { padding-block: 8px; }
@@ -62,7 +62,14 @@ button { font: inherit; color: inherit; }
 .numbers { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 24px 40px; font-weight: 500; }
 .numbers div { display: flex; flex-direction: column-reverse; gap: 2px; }
 .numbers dt { font-size: 14px; line-height: 22px; }
-.numbers dd { font: 500 34px/44px var(--display); color: var(--teal); }
+.numbers dd { font: 700 40px/50px var(--display); color: #000; font-variant-numeric: tabular-nums; transform-origin: 0 100%; }
+/* each number rises in and settles with a small bounce, one after another */
+.numbers dd.is-counting { animation: count-in .9s cubic-bezier(.3, 1.5, .5, 1) backwards; }
+.numbers div:nth-child(2) dd.is-counting { animation-delay: .12s; }
+.numbers div:nth-child(3) dd.is-counting { animation-delay: .24s; }
+.numbers div:nth-child(4) dd.is-counting { animation-delay: .36s; }
+@keyframes count-in { from { opacity: 0; transform: translateY(14px) scale(.85); } }
+@media (prefers-reduced-motion: reduce) { .numbers dd.is-counting { animation: none; } }
 
 /* 02 Projects */
 .projects { background: var(--paper); }
@@ -235,7 +242,7 @@ li[data-on] > .bm-more { grid-template-rows: 1fr; opacity: 1; }
 .about-arch, .card-pic { --o: calc(1 - var(--p, 1)); clip-path: inset(calc(var(--o) * 46%) calc(var(--o) * 24%) 0 calc(var(--o) * 24%) round 999px 999px 8px 8px); }
 .about-arch { clip-path: inset(calc(var(--o) * 46%) calc(var(--o) * 24%) 0 calc(var(--o) * 24%) round 250px 250px 8px 8px); }
 .card-pic img { transform: scale(calc(1 + (1 - var(--p, 1)) * .22)); }
-.card > :not(.card-pic) { opacity: clamp(0, (var(--p, 1) - .45) * 2.2, 1); transform: translateY(calc((1 - var(--p, 1)) * 40px)); }
+.card > :not(.card-pic, .card-pic-link) { opacity: clamp(0, (var(--p, 1) - .45) * 2.2, 1); transform: translateY(calc((1 - var(--p, 1)) * 40px)); }
 @media (min-width: 768px) { .card:nth-child(2) { translate: 0 calc((1 - var(--p, 1)) * 50px); } .card:nth-child(3) { translate: 0 calc((1 - var(--p, 1)) * 100px); } }
 /* The master plan lifts from lying flat to facing you. */
 .map-hold { perspective: 1400px; }
@@ -253,6 +260,10 @@ li[data-on] > .bm-more { grid-template-rows: 1fr; opacity: 1; }
 
 .will-reveal { opacity: 0; translate: 0 28px; transition: opacity .9s, translate .9s cubic-bezier(.2,.7,.2,1); }
 .will-reveal.is-in { opacity: 1; translate: 0 0; }
+/* project pages: pictures open from the bottom as they rise, cards follow one another, the hero drifts */
+.pp img[data-scrub] { --o: calc(1 - var(--p, 1)); clip-path: inset(calc(var(--o) * 30%) 0 0 0 round 8px); transform: scale(calc(1 + var(--o) * .1)); }
+.pp .will-reveal[style*="--i"] { transition-delay: calc(min(var(--i), 5) * .1s); }
+.pp-hero { overflow: hidden; } .pp-hero-img { transform: translateY(calc(var(--pan, 0) * -40px)) scale(1.08); will-change: transform; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .4s; }
 @media (hover: hover) { .card:hover .card-pic img { scale: 1.03; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; } .bm, .bm *, .bm-lay { animation: none !important; } .bm-birds { display: none; } }
@@ -425,3 +436,7 @@ li[data-on] > .bm-more { grid-template-rows: 1fr; opacity: 1; }
 
 .scroll-cue { display: flex; justify-content: center; margin: 0 0 32px; color: var(--teal); animation: cue-blink 1.6s ease-in-out infinite; }
 @keyframes cue-blink { 0%, 100% { opacity: .25; transform: translateY(-4px); } 50% { opacity: 1; transform: translateY(4px); } }
+
+/* project card pictures open their project page */
+.card-pic-link { display: block; cursor: pointer; }
+.card-pic-link .card-pic img { transition: filter .4s; } .card-pic-link:hover .card-pic img { filter: brightness(1.06); }

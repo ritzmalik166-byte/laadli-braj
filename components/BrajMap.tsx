@@ -207,23 +207,23 @@ export default function BrajMap() {
           {places.map((p, i) => (
             <button key={p.name} type="button" className="bm-place" aria-pressed={i === at} aria-haspopup="dialog" onClick={() => show(i)} style={{ left: `${(p.x / 760) * 100}%`, top: `${((p.y + 120) / 860) * 100}%` }}><span>{p.name}</span></button>
           ))}
-          {open === "home" && <Pinned spot={home} link={site.directions} linkText="Get directions" onClose={() => setOpen(null)} />}
-          {typeof open === "number" && <Pinned key={open} spot={places[open]} link={route(places[open].find)} linkText="See the route" onClose={() => setOpen(null)} />}
+          {open === "home" && <Pinned spot={home} link={site.directions} linkText="Get Directions" onClose={() => setOpen(null)} />}
+          {typeof open === "number" && <Pinned key={open} spot={places[open]} link={route(places[open].find)} linkText="See the Route" onClose={() => setOpen(null)} />}
         </div>
-        <figcaption>Illustrated map, not to scale</figcaption>
+        <figcaption>Illustrated Map, Not to Scale</figcaption>
       </figure>
       <div className="location-text">
-        <h2 data-scrub><Words>Close to the temples, connected to the capital</Words></h2>
-        <p className="location-lead">Vrindavan and Mathura sit on the Yamuna Expressway, which links Braj with Delhi NCR and Agra. Choose a place to see the way there.</p>
+        <h2 data-scrub><Words>Close to the Temples, Connected to the Capital</Words></h2>
+        <p className="location-lead">Vrindavan and Mathura enjoy convenient connectivity to Delhi NCR and Agra via the Yamuna Expressway. Choose a place to see the way there.</p>
         <ul className="bm-list">
           {places.map((p, i) => (
             <li key={p.name} data-on={i === at || undefined}>
               <button type="button" aria-expanded={i === at} onClick={() => show(i)}>{p.name}</button>
-              <div className="bm-more" inert={i !== at}><div><p>{p.note}</p><a className="link" href={route(p.find)} target="_blank" rel="noopener noreferrer" aria-label={`Route to ${p.name} (opens Google Maps)`}>See the route</a></div></div>
+              <div className="bm-more" inert={i !== at}><div><p>{p.note}</p><a className="link" href={route(p.find)} target="_blank" rel="noopener noreferrer" aria-label={`Route to ${p.name} (opens Google Maps)`}>See the Route</a></div></div>
             </li>
           ))}
         </ul>
-        <a className="btn btn--primary" href={site.directions} target="_blank" rel="noopener noreferrer">Get directions to Laadli Group</a>
+        <a className="btn btn--primary" href={site.directions} target="_blank" rel="noopener noreferrer">Get Directions to Laadli Group</a>
       </div>
     </div>
   );
