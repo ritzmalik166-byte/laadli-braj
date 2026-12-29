@@ -38,7 +38,7 @@ export default function Header() {
         <a className="nav-call" href={site.phone.href}>{site.phone.display}</a>
       </nav>
       <a className="header-phone" href={site.phone.href}>{site.phone.display}</a>
-      <button type="button" className="menu-button" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}</button>
+      <button type="button" className="menu-button" aria-expanded={open} aria-controls="menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}><i /><i /><i /></button>
     </header>
   );
 }

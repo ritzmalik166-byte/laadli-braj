@@ -445,3 +445,13 @@ li[data-on] > .bm-more { grid-template-rows: 1fr; opacity: 1; }
 /* header slides away while scrolling down and returns on scroll up */
 .header { transition: translate .4s cubic-bezier(.2,.7,.2,1); }
 .header.header.is-hidden { translate: 0 -100%; transition: translate .4s cubic-bezier(.2,.7,.2,1); }
+
+/* mobile menu toggle: three lines that turn into a cross */
+@media (max-width: 1023px) {
+  .menu-button { position: relative; width: 44px; height: 44px; padding: 0; margin-right: -10px; }
+  .menu-button i { position: absolute; left: 11px; right: 11px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .3s cubic-bezier(.2,.7,.2,1), top .3s cubic-bezier(.2,.7,.2,1), opacity .2s; }
+  .menu-button i:nth-child(1) { top: 15px; } .menu-button i:nth-child(2) { top: 21px; } .menu-button i:nth-child(3) { top: 27px; }
+  .is-open .menu-button i:nth-child(1) { top: 21px; transform: rotate(45deg); }
+  .is-open .menu-button i:nth-child(2) { opacity: 0; }
+  .is-open .menu-button i:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+}
