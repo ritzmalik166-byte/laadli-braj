@@ -97,6 +97,36 @@ button { font: inherit; color: inherit; }
 .plan-actions { margin-top: 40px; display: flex; justify-content: space-between; align-items: center; gap: 24px; font-weight: 500; font-size: 14px; line-height: 22px; }
 .plan-actions > div { display: flex; flex-wrap: wrap; gap: 14px; }
 
+/* The parrot (components/PlanParrot.tsx). .parrot is a point, its feet; the pictures hang around it. Seated, it is behind the
+   tabs, so its tail drops out of sight and never covers a name; flying, it is in front of everything. */
+.plan { position: relative; isolation: isolate; }
+/* the plan is held under the header while .plan-track scrolls by: a third of it for each community */
+.plan-hold { position: sticky; top: calc(var(--header) + 24px); } .plan-track { height: 150vh; }
+.plan .tabs { position: relative; z-index: 2; }
+.parrot { --size: 96px; position: absolute; left: 0; top: 0; z-index: 3; width: 0; height: 0; pointer-events: none; will-change: transform; }
+.parrot[data-state="away"] { visibility: hidden; } .parrot[data-state="sat"] { z-index: 1; opacity: 1 !important; }
+.parrot-face { transform: scaleX(var(--face, 1)); transition: transform .22s; }
+.parrot-fly, .parrot-sit { position: absolute; width: var(--size); height: var(--size); transition: opacity .14s; }
+.parrot-fly { left: calc(var(--size) * -.566); top: calc(var(--size) * -.684); transform-origin: 56.6% 68.4%; transform: rotate(var(--tilt, 0deg)); }
+.parrot-sit { left: calc(var(--size) * -.542); top: calc(var(--size) * -.572); transform-origin: 54.2% 57.2%; opacity: 0; }
+.parrot[data-state="sat"] .parrot-fly { opacity: 0; } .parrot[data-state="sat"] .parrot-sit { opacity: 1; }
+.parrot img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.parrot-wing { transform-origin: 61.7% 53.7%; }
+.parrot-head { transform-origin: 59.8% 21%; }
+/* the wing only dips from where it is painted and comes back, so the picture always looks the way it was drawn */
+[data-state="flying"] .parrot-wing { animation: parrot-flap .3s ease-in-out infinite alternate; }
+@keyframes parrot-flap { from { transform: none; } to { transform: rotate(-35deg) scaleY(.7) rotate(35deg); } }
+[data-state="sat"] .parrot-sit { animation: parrot-land .5s cubic-bezier(.3,.7,.3,1), parrot-breathe 2.8s .5s ease-in-out infinite; }
+@keyframes parrot-land { 0% { transform: translateY(-5px); } 45% { transform: scale(1.05, .9); } 100% { transform: none; } }
+@keyframes parrot-breathe { 50% { transform: scale(1.012, 1.022); } }
+[data-state="sat"] .parrot-head { animation: parrot-look 6.5s .7s ease-in-out infinite; }
+@keyframes parrot-look { 0%, 14%, 34%, 52%, 66%, 100% { transform: none; } 18%, 30% { transform: rotate(-9deg); } 56% { transform: rotate(11deg); } 59% { transform: rotate(3deg); } 62% { transform: rotate(11deg); } }
+.parrot-ripple { position: absolute; z-index: 1; width: 0; height: 0; pointer-events: none; }
+.parrot-ripple i { position: absolute; left: -48px; top: -19px; width: 96px; height: 38px; border: 1.5px solid rgb(255 253 248 / .85); border-radius: 50%; opacity: 0; }
+.parrot-ripple.is-on i { animation: parrot-ripple 1.6s ease-out; } .parrot-ripple.is-on i:nth-child(2) { animation-delay: .22s; } .parrot-ripple.is-on i:nth-child(3) { animation-delay: .44s; }
+@keyframes parrot-ripple { 0% { scale: .15; opacity: 1; } 100% { scale: 1.5; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .parrot *, .parrot-ripple i { animation: none !important; } }
+
 /* 04 Amenities */
 .amenities-note { width: 330px; }
 .for-touch { display: none; }
@@ -307,6 +337,7 @@ li[data-on] > .bm-more { grid-template-rows: 1fr; opacity: 1; }
   h1, h2 { font-size: 42px; line-height: 47px; }
   .section { padding-block: 88px; }
   .plan .head-row { flex-direction: column; align-items: flex-start; }
+  .plan .tabs { margin-top: 24px; } /* room for the parrot */
   .cards { gap: 20px; } .card-pic { height: 360px; }
   .panel-pic { height: 460px; }
   .location .location-row { flex-direction: column; padding-block: 88px 120px; }
@@ -351,6 +382,7 @@ li[data-on] > .bm-more { grid-template-rows: 1fr; opacity: 1; }
   .numbers { display: grid; grid-template-columns: 1fr 1fr; }
   .cards { grid-template-columns: 1fr; gap: 56px; } .card-pic { height: 420px; }
   .tabs { width: 100%; } .tabs button { flex: 1; padding-inline: 6px; }
+  .parrot { --size: 84px; } .plan .tabs { margin-top: 32px; }
   .map { aspect-ratio: 1 / 1.1; }
   .pin { padding: 6px 11px 6px 8px; gap: 6px; font-size: 12px; line-height: 20px; }
   .map:not(.is-near) .pin { left: min(var(--x), calc(100% - 72px)) !important; }

@@ -1,17 +1,47 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Words from "./Words";
 import Picture from "./Picture";
+import PlanParrot from "./PlanParrot";
+import { scrollToY } from "./Motion";
 import { communities, pins } from "@/lib/site";
 
 const ZOOM = 2.2;
+const pond = pins.find((p) => p.name === "Lotus Pond")!;
 
-/** The master plan: choose a community, then select a place to move in closer. */
+/** The master plan. It holds still while you scroll through the communities, one tab after another; or choose a community, then select a place to move in closer. */
 export default function MasterPlan() {
   const [community, setCommunity] = useState<string>(communities[0]);
   const [pin, setPin] = useState<number | null>(null);
   const near = pin === null ? null : pins[pin];
+
+  const hold = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const shown = useRef(0);
+  const quiet = useRef(0); // until then a click is still gliding to its place, so the tabs on the way are not chosen
+  // where the hold begins on the page, and how far it lasts
+  const stretch = () => {
+    const el = hold.current!, section = el.parentElement!;
+    return { from: section.getBoundingClientRect().top + scrollY + parseFloat(getComputedStyle(section).paddingTop) - parseFloat(getComputedStyle(el).top), length: track.current!.offsetHeight };
+  };
+  useEffect(() => {
+    const onScroll = () => {
+      if (performance.now() < quiet.current) return;
+      const { from, length } = stretch();
+      const i = Math.min(communities.length - 1, Math.max(0, Math.floor(((scrollY - from) / length) * communities.length)));
+      if (i !== shown.current) { shown.current = i; setCommunity(communities[i]); }
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => removeEventListener("scroll", onScroll);
+  }, []);
+  const choose = (i: number) => {
+    shown.current = i; setCommunity(communities[i]); setPin(null);
+    const { from, length } = stretch();
+    quiet.current = performance.now() + 1000;
+    scrollToY(from + (length * (i + 0.5)) / communities.length, 0.8);
+  };
 
   // Bring the chosen place to the middle without showing past the map's edge.
   const shift = (v: number) => Math.min(0, Math.max(100 - 100 * ZOOM, 50 - v * ZOOM));
@@ -19,6 +49,7 @@ export default function MasterPlan() {
 
   return (
     <section className="section plan" id="plan">
+      <div ref={hold} className="plan-hold" data-hold>
       <div className="container">
         <div className="head-row">
           <div>
@@ -26,8 +57,8 @@ export default function MasterPlan() {
             <p className="lead">Select a project to explore its indicative layout. Contact our team for approved plans, plot sizes and availability.</p>
           </div>
           <div className="tabs" role="group" aria-label="Community">
-            {communities.map((c) => (
-              <button key={c} type="button" aria-pressed={c === community} onClick={() => { setCommunity(c); setPin(null); }}>{c.replace("Laadli ", "")}</button>
+            {communities.map((c, i) => (
+              <button key={c} type="button" aria-pressed={c === community} onClick={() => choose(i)}>{c.replace("Laadli ", "")}</button>
             ))}
           </div>
         </div>
@@ -59,6 +90,9 @@ export default function MasterPlan() {
           <p>Indicative illustration. Final layout as per approved plans.</p>
         </div>
       </div>
+      <PlanParrot community={community} pond={pond} />
+      </div>
+      <div ref={track} className="plan-track" aria-hidden />
     </section>
   );
 }

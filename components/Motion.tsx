@@ -116,7 +116,7 @@ export default function Motion() {
       }
     };
     const measure = () => {
-      const pageTop = (el: HTMLElement) => { let y = 0; for (let e: HTMLElement | null = el; e; e = e.offsetParent as HTMLElement | null) y += e.offsetTop; return y; };
+      const pageTop = (el: HTMLElement) => { let y = 0; for (let e: HTMLElement | null = el; e; e = e.offsetParent as HTMLElement | null) y += e.hasAttribute("data-hold") ? parseFloat(getComputedStyle(e.parentElement!).paddingTop) : e.offsetTop; return y; }; // [data-hold] is sticky: count where it starts, not where it is held
       linked = [...document.querySelectorAll<HTMLElement>("[data-scrub], [data-pan]")].map((el) => {
         const pan = el.hasAttribute("data-pan");
         const old = linked.find((o) => o.to[0] === el && !o.prop);
