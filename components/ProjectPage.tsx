@@ -15,7 +15,7 @@ export default function ProjectPage({ p }: { p: P }) {
   const visit = soon ? "Register interest" : "Book a site visit";
   return (
     <main className="pp">
-      <section className="pp-hero" data-pan><HeroFilm src={p.hero.film} label={`Film of ${p.name}`} /></section>
+      <section className="pp-hero" data-pan><HeroFilm key={p.hero.film} src={p.hero.film} label={`Film of ${p.name}`} /></section>
       <section className="pp-intro-block">
         <div className="container pp-hero-text">
           <p className="card-type">{p.eyebrow}</p>

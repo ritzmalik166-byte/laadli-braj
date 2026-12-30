@@ -480,3 +480,8 @@ li[data-on] > .bm-more { grid-template-rows: 1fr; opacity: 1; }
   .card-pic { clip-path: inset(calc(var(--o) * 30%) 0 0 0 round 999px 999px 8px 8px); }
   .card > :not(.card-pic, .card-pic-link) { opacity: clamp(0, (var(--p, 1) - .15) * 2.5, 1); transform: translateY(calc(clamp(0, 1 - (var(--p, 1) - .15) * 2.5, 1) * 24px)); }
 }
+
+/* Hero film sound button */
+.film-sound{ position:absolute; z-index:2; right:24px; bottom:24px; display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 16px; border:1px solid #ffffff80; border-radius:999px; background:#0b2233b3; color:#fff; font-size:14px; font-weight:600; line-height:1; cursor:pointer; }
+.pp-hero { position: relative; }
+@media (max-width: 767px) { .film-sound { right: 16px; bottom: 16px; } }
