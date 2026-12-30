@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { HeroFilm } from "./HeroFilm";
+import { Walkthrough } from "./Walkthrough";
 import Words from "./Words";
 import { site } from "@/lib/site";
 import type { ProjectPage as P } from "@/lib/projectPages";
@@ -21,7 +22,7 @@ export default function ProjectPage({ p }: { p: P }) {
           <p className="card-type">{p.eyebrow}</p>
           <h1 data-scrub><Words>{p.title}</Words></h1>
           <p className="pp-tag" data-reveal>{p.tagline}</p>
-          <div className="pp-actions"><a className="btn btn--primary" href="/#visit">{visit}</a><a className="btn btn--secondary" href={site.phone.href}>Call {site.phone.display}</a></div>
+          <div className="pp-actions"><a className="btn btn--primary" href="/#visit">{visit}</a><Walkthrough key={p.slug} src={p.hero.walkthrough} poster={`${p.hero.film}.webp`} name={p.name} className="btn btn--secondary" /></div>
         </div>
       </section>
 

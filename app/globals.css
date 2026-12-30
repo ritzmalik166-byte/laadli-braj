@@ -517,3 +517,17 @@ li[data-on] > .bm-more { grid-template-rows: 1fr; opacity: 1; }
 .film-sound{ position:absolute; z-index:2; right:24px; bottom:24px; display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 16px; border:1px solid #ffffff80; border-radius:999px; background:#0b2233b3; color:#fff; font-size:14px; font-weight:600; line-height:1; cursor:pointer; }
 .pp-hero { position: relative; }
 @media (max-width: 767px) { .film-sound { right: 16px; bottom: 16px; } }
+
+/* Full walkthrough popup: grows out of its button (--fx, --fy: from the screen centre to the button) */
+.wfilm-open{ gap:9px; } .wfilm-open svg{ flex:none; }
+.wfilm{ --ease:cubic-bezier(.16,.84,.34,1); position:fixed; inset:0; margin:auto; padding:0; border:0; width:min(1200px,calc(100vw - 32px),calc((100dvh - 136px)*16/9)); height:fit-content; max-width:none; max-height:none; overflow:visible; background:none;
+  opacity:0; transform:translate(var(--fx,0),var(--fy,0)) scale(.12); transition:transform .6s var(--ease),opacity .35s ease-out,overlay .6s allow-discrete,display .6s allow-discrete; }
+.wfilm[open]{ opacity:1; transform:none; }
+.wfilm::backdrop{ background:rgb(11 34 51/.88); backdrop-filter:blur(8px); opacity:0; transition:opacity .5s ease-out,overlay .6s allow-discrete,display .6s allow-discrete; }
+.wfilm[open]::backdrop{ opacity:1; }
+@starting-style{ .wfilm[open]{ opacity:0; transform:translate(var(--fx,0),var(--fy,0)) scale(.12); } .wfilm[open]::backdrop{ opacity:0; } }
+.wfilm video{ display:block; width:100%; aspect-ratio:16/9; object-fit:contain; background:#000; border:1.5px solid var(--gold); border-radius:10px; box-shadow:0 30px 80px rgb(0 0 0/.5); }
+.wfilm-close{ position:absolute; right:0; top:-56px; width:44px; height:44px; padding:0; display:grid; place-items:center; border:1px solid #ffffff80; border-radius:50%; background:rgb(11 34 51/.88); color:#fff; cursor:pointer; transition:rotate .4s var(--ease),background-color .25s; }
+@media (hover:hover){ .wfilm-close:hover{ rotate:90deg; background:var(--gold); } }
+.wfilm-close:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+html:has(.wfilm[open]){ overflow:hidden; }
