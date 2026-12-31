@@ -107,7 +107,7 @@ export default function ProjectPage({ p }: { p: P }) {
           <div className="pp-faqs" data-reveal>{p.faqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
         </section>
 
-        <section className="pp-sec pp-cta" data-scrub>
+        <section className={`pp-sec pp-cta${p.cta.img ? " pp-cta--photo" : ""}`} style={p.cta.img ? { backgroundImage: `linear-gradient(rgb(12 24 33 / .62), rgb(12 24 33 / .62)), url(${p.cta.img})` } : undefined} data-scrub>
           <p className="card-type">{p.cta.kicker}</p><h2 data-scrub><Words>{p.cta.title}</Words></h2><p>{p.cta.text}</p>
           <div className="pp-actions"><a className="btn btn--primary" href="/#visit">{visit}</a><a className="btn btn--secondary" href={site.phone.href}>Call {site.phone.display}</a></div>
         </section>

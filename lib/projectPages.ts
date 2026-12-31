@@ -20,7 +20,7 @@ export type ProjectPage = {
   invest?: { kicker: string; title: string; intro: string; stats: [string, string][]; items: Card[]; note: string };
   quote?: { title: string; text: string };
   faqs: [string, string][];
-  cta: { kicker: string; title: string; text: string };
+  cta: { kicker: string; title: string; text: string; img?: string };
   disclaimer: string;
 };
 
@@ -49,11 +49,11 @@ export const projectPages: ProjectPage[] = [
       img: { src: P("govindvan", 2), alt: "Ghats on the Yamuna at Vrindavan at sunset" },
       cards: [
         { title: "Sacred Heritage", text: "Vrindavan’s countless Krishna temples and ancient spiritual heritage make it a revered pilgrimage destination for devotees from across the world.", img: P("govindvan", 3) },
-        { title: "Tourism Boom", text: "A steadily growing flow of pilgrims and visitors continues to fuel local commerce and the wider economy of the region.", img: P("govindvan", 4) },
-        { title: "Modern Infrastructure", text: "Ongoing road and infrastructure development is improving connectivity with the Yamuna Expressway and access from Delhi–NCR.", img: P("govindvan", 5) },
-        { title: "Emerging Market", text: "Government-led development and growing pilgrimage tourism underpin Vrindavan’s continued growth.", img: P("govindvan", 6) },
-        { title: "Quality of Life", text: "Now a short drive from Delhi–NCR, Vrindavan blends modern amenities with a timeless spiritual heritage, offering residents a serene, culturally rich community.", img: P("govindvan", 7) },
-        { title: "Tranquil Retreat", text: "Blessed by the Yamuna’s scenic riverbanks and lush groves, Vrindavan offers an idyllic, peaceful lifestyle enriched with devotional culture." },
+        { title: "Tourism Boom", text: "A steadily growing flow of pilgrims and visitors continues to fuel local commerce and the wider economy of the region.", img: P("govindvan", 14) },
+        { title: "Modern Infrastructure", text: "Ongoing road and infrastructure development is improving connectivity with the Yamuna Expressway and access from Delhi–NCR.", img: P("govindvan", 15) },
+        { title: "Emerging Market", text: "Government-led development and growing pilgrimage tourism underpin Vrindavan’s continued growth.", img: P("govindvan", 16) },
+        { title: "Quality of Life", text: "Now a short drive from Delhi–NCR, Vrindavan blends modern amenities with a timeless spiritual heritage, offering residents a serene, culturally rich community.", img: P("govindvan", 17) },
+        { title: "Tranquil Retreat", text: "Blessed by the Yamuna’s scenic riverbanks and lush groves, Vrindavan offers an idyllic, peaceful lifestyle enriched with devotional culture.", img: P("govindvan", 18) },
       ],
     },
     highlights: {
@@ -73,7 +73,7 @@ export const projectPages: ProjectPage[] = [
         "At Laadli Govindvan, land is not acquired to rush construction — it is chosen to begin a journey. A journey where life unfolds gently, guided by peace, purpose, and inner balance.",
         "Owning a plot here allows you to shape a home that reflects your beliefs and rhythm of living. It offers space not only for walls and rooms, but for silence, prayer, togetherness, and mindful growth. The freedom to build comes with the grace to wait — until the moment feels right.",
       ],
-      img: { src: P("govindvan", 8), alt: "A family at home" },
+      img: { src: P("govindvan", 19), alt: "A family sitting on the grass, looking towards a temple at sunset" },
     },
     amenities: {
       title: "A Foundation of Faith, A Life of Comfort",
@@ -100,7 +100,7 @@ export const projectPages: ProjectPage[] = [
     },
     gallery: {
       kicker: "Gallery", title: "A Glimpse of Life at Govindvan",
-      pics: [{ img: P("govindvan", 9), label: "Township Layout" }, { img: P("govindvan", 12), label: "Open Greens" }, { img: P("govindvan", 11), label: "Landscape Garden" }, { img: P("govindvan", 2), label: "Vrindavan" }, { img: P("govindvan", 13), label: "Community Living" }],
+      pics: [{ img: P("govindvan", 20), label: "Township Layout" }, { img: P("govindvan", 21), label: "Open Greens" }, { img: P("govindvan", 22), label: "Landscape Garden" }, { img: P("govindvan", 23), label: "Vrindavan" }, { img: P("govindvan", 24), label: "Community Living" }],
     },
     quote: { title: "A Foundation of Faith, A Commitment Built on Devotion", text: "With every plot we offer, Laadli Group carries forward a tradition rooted in trust and spiritual integrity. Laadli Govindvan is not just a development — it’s a sacred responsibility. Here, your investment rests on land blessed by heritage, and your future is built on a foundation of peace, planning, and purpose." },
     faqs: [
@@ -111,7 +111,7 @@ export const projectPages: ProjectPage[] = [
       ["What are the plot sizes and prices?", "Plot sizes, current availability and pricing are shared by our sales team. Use the enquiry form or call +91 703-703-0598 and we’ll send you the latest details."],
       ["Can I visit the site?", "Yes. Book a site visit through the enquiry form and our Relationship Manager will arrange a personalised tour of Laadli Govindvan."],
     ],
-    cta: { kicker: "Begin Your Next Chapter", title: "Take the First Step Toward a Life Rooted in Peace", text: "Surround yourself with nature, serenity, and the sacred rhythm of Vrindavan. At Laadli Govindvan, your future home is more than a destination — it’s a space to grow, reflect, and live with purpose." },
+    cta: { kicker: "Begin Your Next Chapter", title: "Take the First Step Toward a Life Rooted in Peace", text: "Surround yourself with nature, serenity, and the sacred rhythm of Vrindavan. At Laadli Govindvan, your future home is more than a destination — it’s a space to grow, reflect, and live with purpose.", img: P("govindvan", 25) },
     disclaimer: "The images, layouts and visuals shown are artistic impressions and are for representation purposes only. Amenities, specifications and travel times are indicative and subject to change. This page does not constitute an offer or contract. Please verify all details, including approvals, plot sizes, pricing and terms, with our sales team before making any decision.",
   },
   {
@@ -140,7 +140,7 @@ export const projectPages: ProjectPage[] = [
         { title: "Quality of Life", text: "A peaceful setting shaped by devotion, culture and a simple, meaningful way of living.", img: P("shyamavan", 5) },
         { title: "Tranquil Retreat", text: "A calm environment away from the rush, where nature and a spiritual atmosphere come together.", img: P("shyamavan", 6) },
         { title: "Connected & Developing", text: "Improving connectivity and growing infrastructure make the town easier to reach every year.", img: P("shyamavan", 7) },
-        { title: "Devotion That Draws Millions", text: "The town’s growing spiritual importance attracts devotees all year round, peaking with the annual Phalgun Mela." },
+        { title: "Devotion That Draws Millions", text: "The town’s growing spiritual importance attracts devotees all year round, peaking with the annual Phalgun Mela.", img: P("shyamavan", 25) },
       ],
     },
     highlights: {
